@@ -12,8 +12,10 @@
   const opener = new WeakMap(); // élément qui avait le focus à l'ouverture
   const taskOf = (win) => $(`.task[data-app="${win.dataset.app}"]`);
   const isOpen = (win) => win.classList.contains('is-open');
+  const closing = new WeakMap(); // fenêtre en cours de fermeture → fin de l'animation
+  // une fenêtre qui se ferme ne compte plus (Échap en rafale vise la suivante)
   const visibleWindows = () =>
-    $$('.win.is-open:not(.is-min)').sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
+    $$('.win.is-open:not(.is-min):not(.is-glitch-out)').sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
 
   /* ---------- construction : barre de titre + barre d'état ---------- */
   function build(win) {
@@ -95,6 +97,11 @@
     const win = winOf(app);
     if (!win) return;
     closeStart();
+    // rouverte pendant son animation de fermeture : on termine la fermeture d'abord
+    if (closing.has(win)) {
+      clearTimeout(closing.get(win).timer);
+      closing.get(win).done();
+    }
     if (isOpen(win)) {
       restore(win);
       return;
@@ -128,24 +135,29 @@
   }
 
   function close(win) {
-    if (!isOpen(win)) return;
+    if (!isOpen(win) || closing.has(win)) return;
     const done = () => {
+      closing.delete(win);
       win.classList.remove('is-open', 'is-glitch-out', 'is-active', 'is-min');
       FV.onWindowChange?.();
     };
     taskOf(win)?.remove();
     if (window.location.hash === '#' + win.dataset.app) setHash('');
-    if (FV.REDUCED || FV.isMobile()) done();
+    const animated = !(FV.REDUCED || FV.isMobile());
+    if (!animated) done();
     else {
       win.classList.add('is-glitch-out');
-      setTimeout(done, 230);
+      closing.set(win, { done, timer: setTimeout(done, 230) });
     }
     // la fenêtre suivante reprend le focus : Échap en rafale ferme tout
     const next = visibleWindows().find((w) => w !== win);
     if (next) {
       focus(next);
       next.querySelector('.win__btns [data-act="close"]').focus({ preventScroll: true });
-    } else {
+    }
+    // l'animation de sortie reste visible au premier plan, au-dessus de la suivante
+    if (animated) win.style.zIndex = String(++zTop);
+    if (!next) {
       // plus de fenêtre : le focus revient là où il était (icône, bouton, lien…)
       const back = opener.get(win);
       if (back?.isConnected && back.offsetParent !== null) back.focus({ preventScroll: true });

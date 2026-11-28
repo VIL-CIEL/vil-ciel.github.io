@@ -10,8 +10,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.0.0** (`main`, `public/version.json`), publiée le
-  2026-11-21. Un commit publié sur `main` = une version taguée
+- Version en ligne : **v2.0.1** (`main`, `public/version.json`), publiée le
+  2026-11-28. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
   d'exploitation fictif, chaque projet est un programme avec une animation pixel art
@@ -32,6 +32,16 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
       compte GitHub `VIL-CIEL` (adresses absolues, JSON-LD et liens à reprendre).
 
 ## Journal
+
+- 2026-11-28 : v2.0.1, correctif de la fermeture des fenêtres. Avec plusieurs fenêtres
+  ouvertes, la suivante reprenait le focus (donc le premier plan) avant l'animation de
+  sortie, qui se jouait dessous et ne se voyait pas. La fenêtre qui se ferme repasse au
+  premier plan pendant ses 230 ms d'animation, sans capter les clics
+  (`pointer-events: none`), et ne compte plus parmi les fenêtres visibles (Échap en
+  rafale vise bien la suivante). Rouvrir une fenêtre pendant sa fermeture la refermait
+  aussitôt : la fermeture en cours est maintenant terminée avant la réouverture.
+  Vérifié dans le navigateur interne (ordre d'empilement, focus, Échap, réouverture,
+  animation figée à mi-parcours), lint propre.
 
 - 2026-11-21 : sortie de la **v2.0.0**. Fond d'écran recalculé depuis la bannière
   source en pleine résolution (PNG 3168×792 converti en WebP qualité 90 : 1 Mo →

@@ -975,8 +975,10 @@ canvas.px {
   animation: glitch-in 0.3s steps(1);
 }
 
+/* au premier plan le temps de l'animation : les clics passent à la fenêtre dessous */
 .win.is-glitch-out {
   animation: glitch-out 0.22s steps(1) forwards;
+  pointer-events: none;
 }
 
 /* crochets d'angle */

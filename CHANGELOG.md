@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.0.1] - 2026-11-28
+
+### Corrigé
+- Fermeture d'une fenêtre quand plusieurs sont ouvertes : l'animation de sortie se
+  jouait derrière la fenêtre qui reprenait le focus, donc invisible. Elle reste
+  maintenant au premier plan le temps de l'animation, sans bloquer les clics vers la
+  fenêtre suivante.
+- Rouvrir une fenêtre pendant son animation de fermeture la refermait aussitôt.
+
 ## [2.0.0] - 2026-11-21
 
 ### Ajouté
