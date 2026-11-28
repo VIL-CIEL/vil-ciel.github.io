@@ -20,9 +20,13 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - Fond d'écran : la bannière source (`assets/img/fond-banniere.webp`, 3168×792)
   convertie en ASCII.
 - Le statut affiché vient de `public/data/profile.json`.
+- ⬜ **Identité du système : HEKA** (décidée le 2026-11-28). Le système prend le nom de
+  HEKA, avec une version en Compte long maya et un démarrage par triangulation en sept
+  coordonnées. Plan en cinq sprints, bloc « HEKA » plus bas.
 
 ## Prochaines étapes
 
+- [ ] **Sprint H-1 : le système s'appelle HEKA** (premier sprint du bloc HEKA).
 - [ ] Suite de la frise selon les événements : une piste d'alternance dès 2026 reste
       possible. Selon l'issue, PMA ou CPE deviendra la voie principale (l'autre passant
       en parallèle) : clé `prioritaire` à basculer dans `public/data/parcours.json`
@@ -33,6 +37,16 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-11-28 : nom du système choisi, **HEKA** : dieu égyptien de la magie, la force
+  par laquelle les paroles du créateur devenaient réelles, autrement dit ce que fait le
+  code. Choix fait après plusieurs pistes tirées des mythologies et de la
+  science-fiction (liste conservée hors dépôt). Décisions associées : version du
+  système affichée en Compte long maya (date de mise à jour + version) ; démarrage par
+  triangulation, validé sur maquette : sept cases qui défilent puis se verrouillent
+  (six constellations, puis le point d'entrée du visiteur), cible « plan projectoriel
+  type F.V. » ; « plan » remplace « bureau » dans tout le site ; fenêtre « À propos de
+  HEKA » pour expliquer le nom ; logo dessiné par moi-même, intégré en dernier. Plan en
+  cinq sprints (H-1 à H-5).
 - 2026-11-28 : v2.0.1, correctif de la fermeture des fenêtres. Avec plusieurs fenêtres
   ouvertes, la suivante reprenait le focus (donc le premier plan) avant l'animation de
   sortie, qui se jouait dessous et ne se voyait pas. La fenêtre qui se ferme repasse au
@@ -216,6 +230,72 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   (`assets/pdf/`). Lien CV cassé repéré dans `a-propos.html`.
 - 2026-09-10 : première piste de refonte, DA « Cynosure » (inspiration Cyberpunk 2077),
   maquette statique produite hors dépôt.
+
+---
+
+## ⬜ HEKA : identité du système (v2.1.0 à v2.5.0)
+
+Un sprint = une fonctionnalité vérifiée (navigateur interne, test Firefox, lint) et
+publiée en version taguée. Maquettes de référence hors dépôt :
+`Portofolio_Project/boot-heka-maquette.html` (démarrage) et
+`Portofolio_Project/logo-pistes.html` (logo).
+
+### ⬜ Sprint H-1 : le système s'appelle HEKA (v2.1.0)
+- [ ] Textes du système : « FV-BIOS » → « HEKA-BIOS », « FV-SHELL » → « heka-sh »,
+      « SYSTÈME PERSONNEL // v2.0 » → HEKA (menu ◆ et encadré Profil), `neofetch`
+      (`fabien@heka`, « OS : HEKA »). Le bouton « FV » du menu reste jusqu'au logo (H-5).
+- [ ] « Plan » remplace « bureau » partout où c'est visible : bouton « ← Plan » des
+      fenêtres, page 404 (« Retour au plan »), fenêtre du portfolio (texte et étiquette
+      de scène « SIM // CE BUREAU, DANS CE BUREAU » à reformuler), ligne de chargement.
+      Commentaires du code alignés.
+- [ ] Nombre de programmes du démarrage calculé à partir du menu : il affiche encore
+      « 8 programmes » alors qu'il y en a 9 depuis l'API de devis.
+- [ ] README et ARCHITECTURE à jour.
+
+### ⬜ Sprint H-2 : version en Compte long (v2.2.0)
+- [ ] `FV.longCount(date)` dans `core.js` : jour julien − 584 283 (corrélation GMT),
+      contrôlé sur des dates connues (21/12/2012 = 13.0.0.0.0).
+- [ ] Signature « 13.0.14.x.x · v2.x.x » calculée depuis `version.json` (date de mise à
+      jour et version) : jamais saisie à la main.
+- [ ] Affichée dans le menu ◆, l'encadré Profil, l'accueil du terminal et `neofetch`.
+- [ ] Terminal : commande `date` qui donne le jour en Compte long, avec une ligne
+      d'explication.
+
+### ⬜ Sprint H-3 : démarrage par triangulation (v2.3.0)
+Version validée le 2026-11-28 (« fusion » de la maquette).
+- [ ] Lignes du BIOS, puis « TRIANGULATION · cible : plan projectoriel type F.V. ».
+- [ ] Sept cases qui défilent puis se verrouillent une à une : six constellations
+      (numéro, nom, ascension droite, déclinaison) marquées « VERROUILLÉE », puis la
+      septième, le point d'entrée « ORIGINE · TERRE · <fuseau horaire du visiteur> »,
+      lu par le navigateur, sans géolocalisation ni envoi.
+- [ ] Ligne d'état en code sous les cases, qui reprend chaque verrouillage et finit sur
+      « PASSAGE STABLE · Chargement du plan [OUVERT] ».
+- [ ] Sous le nom HEKA : la signature du sprint H-2.
+- [ ] Mobile : sept cases trop étroites à 375 px. Disposition à proposer en maquette
+      avant le code (deux rangées ou cases réduites).
+- [ ] Accessibilité : le défilement aléatoire n'est pas lu par les lecteurs d'écran
+      (cases masquées, seule la ligne d'état est annoncée) ; « Passer » et Échap
+      conservés ; animations réduites = démarrage sauté ; première visite seulement.
+- [ ] Durée (≈ 5 s sur la maquette) à juger en conditions réelles.
+
+### ⬜ Sprint H-4 : fenêtre « À propos de HEKA » (v2.4.0)
+- [ ] Nouveau programme système : le nom et sa prononciation, son sens (Heka, la force
+      qui rend les paroles réelles : le code), pourquoi ce nom, l'explication du
+      démarrage (sept coordonnées, point d'entrée) et du Compte long, les sources.
+- [ ] Accès : menu ◆, commande `about` du terminal (signalée par `neofetch`), une ligne
+      dans LISEZ-MOI.
+- [ ] Icône 16×16 dessinée en code ; animation pixel art à décider (le mot qui devient
+      un bloc, ou les sept coordonnées qui se verrouillent).
+- [ ] Emplacement réservé au logo.
+- [ ] À trancher pendant le sprint : citer ou non les inspirations par leur nom.
+
+### ⬜ Sprint H-5 : logo HEKA (v2.5.0) · en attente du logo
+Le logo est dessiné par moi-même ; pistes et banc d'essai dans `logo-pistes.html`.
+- [ ] Favicon (SVG + PNG 16 et 32 px), bouton du menu à la place de « FV », écran de
+      démarrage, fenêtre « À propos ».
+- [ ] Image de partage `og-image.png` régénérée : elle affiche encore « ◆ FV » et
+      « PORTFOLIO v2.0 ».
+- [ ] Hors dépôt, à suivre : bannière LinkedIn, CV, cartes de visite.
 
 ---
 
