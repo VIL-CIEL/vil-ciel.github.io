@@ -5,6 +5,21 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.1.0] - 2026-12-18
+
+### Ajouté
+- Parcours : une période sans date de fin est affichée « en cours », son encadré
+  s'estompe vers la droite. Un événement peut durer plusieurs jours (`fin`) et rester
+  hors des encadrés dans la version texte (`independant`).
+- Profil : école et emploi actuel.
+- Fenêtre DAP : photo du lieu des PyMoDAQ Days.
+
+### Modifié
+- Parcours : deux périodes qui se relaient restent sur la ligne de vie et se recouvrent,
+  au lieu de passer sur des voies séparées. Emploi actuel sans date de fin, cursus à CPE
+  Lyon en pause (place conservée pour 2027), PyMoDAQ Days en point sur la ligne.
+- Fond d'écran : nouvelle version de la bannière.
+
 ## [2.0.1] - 2026-11-28
 
 ### Corrigé

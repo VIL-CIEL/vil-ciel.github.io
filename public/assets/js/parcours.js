@@ -2,10 +2,11 @@
    Parcours : une seule ligne de vie mêlée à une frise chronologique.
    - périodes (études, stage, projet long, emploi, événement) = encadrés,
      imbriqués les uns dans les autres ;
-   - deux grandes périodes qui se chevauchent (ex. un emploi à temps partiel
-     pendant une formation) = voie parallèle : une piste part de la ligne de
-     vie, la longe puis la rejoint ;
+   - deux grandes périodes qui se relaient (court chevauchement) = deux encadrés
+     sur la ligne, qui se recouvrent le temps du relais ; au-delà, voie
+     parallèle : une piste part de la ligne de vie, la longe puis la rejoint ;
    - projets courts et étapes clés = nœuds sur la ligne ;
+   - une période sans date de fin est en cours : son encadré s'estompe à droite ;
    - ce qui est encore à venir est en pointillés ; après le dernier élément
      prévu, des branches possibles s'estompent vers la droite.
    Tout vient de data/parcours.json. Échelle de temps constante ; les tailles
@@ -42,6 +43,8 @@
   const daysIn = (p) => new Date(Date.UTC(p.y, p.m + 1, 0)).getUTCDate();
   const keyOf = (p) => monthIndex(p) * 40 + p.d;
 
+  const formatPeriod = (p) => (p.open ? 'depuis ' + formatRange(p.start) : formatRange(p.start, p.end));
+
   function formatRange(a, b) {
     if (!b) return (a.exact ? a.d + ' ' : '') + MONTHS[a.m] + ' ' + a.y;
     if (a.exact && b.exact && a.y === b.y && a.m === b.m) return `${a.d}–${b.d} ${MONTHS[a.m]} ${a.y}`;
@@ -53,18 +56,28 @@
   const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
   const fillPlaceholders = (s) => s.replace(/\{(\w+)\}/g, (_, key) => FV.profile[key] || '—');
 
-  function validate(raw) {
+  // fin provisoire d'une période en cours : assez loin pour s'estomper, mais
+  // avant le départ des branches possibles
+  function openEnd(raw, now) {
+    const starts = (Array.isArray(raw.futur) ? raw.futur : []).map((f) => parseDate(f.debut, false)).filter(Boolean).map((d) => monthIndex(d) - 2);
+    const m = Math.max(monthIndex(now) + 3, starts.length ? Math.min(...starts) : monthIndex(now) + 6);
+    const p = { y: Math.floor(m / 12), m: m % 12, d: 1 };
+    return { ...p, d: daysIn(p), exact: false };
+  }
+
+  function validate(raw, now) {
     const data = { periods: [], events: [], future: [], viewStart: parseDate(raw.debut_affichage, false) };
     const ids = new Set();
     (Array.isArray(raw.periodes) ? raw.periodes : []).forEach((p) => {
       const start = parseDate(p.debut, false);
-      const end = parseDate(p.fin, true);
+      const open = !p.fin; // pas de date de fin : période en cours
+      const end = open ? openEnd(raw, now) : parseDate(p.fin, true);
       const title = text(p.titre, 60);
       if (!start || !end || !title || keyOf(start) > keyOf(end)) return console.warn('Parcours : période ignorée', p);
       const id = text(p.id, 40) || 'p' + data.periods.length;
       ids.add(id);
       data.periods.push({
-        id, title, start, end,
+        id, title, start, end, open,
         sub: text(p.sous_titre, 80), desc: text(p.description, 280),
         parent: text(p.dans, 40), app: text(p.programme, 20),
         priority: p.prioritaire === 1 || p.prioritaire === true,
@@ -77,7 +90,7 @@
       const date = parseDate(e.date, false);
       const title = text(e.titre, 60);
       if (!date || !title) return console.warn('Parcours : événement ignoré', e);
-      data.events.push({ id: 'e' + data.events.length, date, title, code: text(e.code, 8) || title.slice(0, 4).toUpperCase(), key: e.cle === true, app: text(e.programme, 20) });
+      data.events.push({ id: 'e' + data.events.length, date, end: parseDate(e.fin, true), alone: e.independant === true, title, code: text(e.code, 8) || title.slice(0, 4).toUpperCase(), key: e.cle === true, app: text(e.programme, 20) });
     });
     (Array.isArray(raw.futur) ? raw.futur : []).forEach((f, i) => {
       const start = parseDate(f.debut, false);
@@ -160,7 +173,7 @@
   function chooseLabel(box, cont) {
     const T = box.title.toUpperCase();
     const desc = box.sub || box.desc;
-    const room = box.vb - box.va - PAD * 2;
+    const room = (box.labelEnd ?? box.vb) - box.va - PAD * 2;
     const one = oneLine(T, desc);
     if (one.width <= room) return { label: one, inside: true };
     const two = twoLines(T, desc);
@@ -313,6 +326,24 @@
     return rows;
   }
 
+  // encadré sans date de fin : plein jusqu'à aujourd'hui, puis de plus en plus pâle
+  function fadeOut(rect, p, defs, from) {
+    ['fill', 'stroke'].forEach((kind) => {
+      const id = `tl-open-${kind}-${p.id}`;
+      const grad = el('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: from, x2: p.xb, y1: 0, y2: 0, class: 'tl__open-' + kind });
+      grad.append(el('stop', { offset: '0' }), el('stop', { offset: '1', 'stop-opacity': '0' }));
+      defs.append(grad);
+      rect.style[kind] = `url(#${id})`;
+    });
+  }
+
+  // deux encadrés se relaient si le chevauchement reste court : au plus la
+  // moitié du plus petit des deux, sans que l'un contienne l'autre
+  function isRelay(p, q) {
+    const [a, b] = p.xa <= q.xa ? [p, q] : [q, p];
+    return b.xb > a.xb && a.xb - b.xa <= Math.min(a.xb - a.xa, b.xb - b.xa) / 2;
+  }
+
   function draw(root, data, now) {
     const S = buildScale(data, now);
     const W = S.width;
@@ -362,6 +393,11 @@
         kids.get(p.parent).push(p);
       } else roots.push(p);
     });
+    // relais : le texte du premier encadré s'arrête là où commence le suivant
+    roots.forEach((p) => {
+      const next = roots.filter((q) => q !== p && q.xa > p.xa && q.xa < p.xb && isRelay(p, q)).map((q) => q.va);
+      p.labelEnd = Math.min(p.vb, ...next);
+    });
     roots.forEach((p) => layoutBox(p, kids, cont));
 
     // 3. voies : deux grands encadrés qui se chevauchent dans le temps vont sur
@@ -369,7 +405,7 @@
     //    « prioritaire » sont placés en premier : ils prennent la ligne principale.
     const lanes = [];
     [...roots].sort((a, b) => (b.priority - a.priority) || (keyOf(a.start) - keyOf(b.start))).forEach((p) => {
-      let l = lanes.findIndex((lane) => lane.every((q) => keyOf(q.end) < keyOf(p.start) || keyOf(p.end) < keyOf(q.start)));
+      let l = lanes.findIndex((lane) => lane.every((q) => keyOf(q.end) < keyOf(p.start) || keyOf(p.end) < keyOf(q.start) || isRelay(p, q)));
       if (l < 0) {
         lanes.push([]);
         l = lanes.length - 1;
@@ -420,7 +456,7 @@
     const Y0 = laneY[0];
     const yOf = (x) => Y0 + wave(x);
     const lastBottom = y;
-    const H = Math.round(lastBottom + 10 + rows.bottom.length * NODE_ROW + 26);
+    const H = Math.round(lastBottom + 10 + rows.bottom.length * NODE_ROW + 34);
 
     const svg = el('svg', {
       class: 'tl',
@@ -455,8 +491,10 @@
     // encadrés et leurs textes
     const drawBox = (p, ly) => {
       const g = el('g', { class: `tl__box tl__box--d${p.depth}` + (p.planned ? ' is-planned' : '') });
-      g.append(el('rect', { x: p.xa, y: ly - p.top, width: p.xb - p.xa, height: p.top + p.bottom }));
-      g.append(el('title', {}, `${p.title} — ${formatRange(p.start, p.end)}${p.planned ? ' (prévu)' : ''}${p.desc ? '\n' + p.desc : ''}`));
+      const rect = el('rect', { x: p.xa, y: ly - p.top, width: p.xb - p.xa, height: p.top + p.bottom });
+      if (p.open) fadeOut(rect, p, defs, Math.max(p.xa, Math.min(xn, p.xb)));
+      g.append(rect);
+      g.append(el('title', {}, `${p.title} : ${formatPeriod(p)}${p.planned ? ' (prévu)' : ''}${p.desc ? '\n' + p.desc : ''}`));
       linkable(g, p, p.title);
       graphEls.set(p.id, g);
       layerBoxes.append(g);
@@ -505,7 +543,7 @@
       const ny = yOf(n.x);
       const g = el('g', { class: 'tl__node' + (n.e.key ? ' tl__node--key' : '') + (keyOf(n.e.date) > nowKey ? ' is-planned' : '') });
       g.append(el('rect', { x: n.x - 6, y: ny - 6, width: 12, height: 12, transform: `rotate(45 ${n.x} ${ny})` }));
-      g.append(el('title', {}, `${n.e.title} — ${formatRange(n.e.date)}`));
+      g.append(el('title', {}, `${n.e.title} : ${formatRange(n.e.date, n.e.end)}`));
       const ly = n.band === 'top' ? Y0 - TOP0 - 22 - n.level * NODE_ROW : lastBottom + 24 + n.level * NODE_ROW;
       layerLines.append(el('line', {
         x1: n.x, x2: n.x,
@@ -614,7 +652,7 @@
     const top = [];
     data.periods.forEach((p) => (p.parent ? children.get(p.parent) : top).push({ kind: 'period', p, at: keyOf(p.start) }));
     data.events.forEach((e) => {
-      const host = data.periods.filter((p) => inside(e.date, p)).sort((a, b) => b.depth - a.depth)[0];
+      const host = !e.alone && data.periods.filter((p) => inside(e.date, p)).sort((a, b) => b.depth - a.depth)[0];
       (host ? children.get(host.id) : top).push({ kind: 'event', e, at: keyOf(e.date) });
     });
 
@@ -634,7 +672,7 @@
           const planned = keyOf(p.start) > nowKey;
           const box = make('section', 'frise__box' + (planned ? ' frise__box--planned' : ''));
           const head = make('div', 'frise__head');
-          head.append(make('time', null, formatRange(p.start, p.end) + (planned ? ' · prévu' : '')), make('b', null, p.title));
+          head.append(make('time', null, formatPeriod(p) + (planned ? ' · prévu' : '')), make('b', null, p.title));
           if (p.sub) head.append(make('span', 'frise__sub', p.sub));
           box.append(head);
           const desc = make('p', 'frise__desc', p.desc ? p.desc + ' ' : '');
@@ -651,7 +689,7 @@
         } else {
           const { e } = item;
           const row = make('div', 'frise__item' + (e.key ? ' frise__item--key' : ''));
-          row.append(make('time', null, formatRange(e.date)), make('span', 'frise__mark', e.key ? '★' : '◆'));
+          row.append(make('time', null, formatRange(e.date, e.end)), make('span', 'frise__mark', e.key ? '★' : '◆'));
           const body = make('span', null, e.title + ' ');
           body.append(linkBtn(e));
           row.append(body);
@@ -692,9 +730,9 @@
       }
       // les mesures de texte ont besoin de la vraie police
       if (document.fonts) await document.fonts.load(FONT_TITLE).catch(() => {});
-      const data = validate(raw);
       const today = new Date();
       const now = { y: today.getFullYear(), m: today.getMonth(), d: today.getDate(), exact: true };
+      const data = validate(raw, now);
       draw(graph, data, now);
       if (!graph.dataset.scroll) {
         graph.dataset.scroll = '1';

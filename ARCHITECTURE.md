@@ -165,9 +165,11 @@ tête pour le rappel du format) :
 
 - `periodes` : encadrés (études, stage, événement de plusieurs jours), imbriqués via
   `dans` (id du parent), avec titre, sous-titre, description et `programme` optionnel
-  (fenêtre ouverte au clic) ;
+  (fenêtre ouverte au clic) ; sans `fin`, la période est en cours et son encadré
+  s'estompe vers la droite ;
 - `evenements` : nœuds sur la ligne (projets, diplômes), `cle: true` pour une étape
-  clé ;
+  clé, `fin` facultative (plusieurs jours), `independant: true` pour rester hors des
+  encadrés dans la version texte ;
 - `futur` : branches possibles après aujourd'hui, en pointillés qui s'estompent ; dans
   `lignes`, `{ecole}`, `{rythme}`… sont remplacés par les valeurs de `profile.json`.
 
@@ -186,8 +188,9 @@ grandit en conséquence. Règle de placement d'un titre + description : une lign
 l'encadré, sinon description sous le titre dans l'encadré, sinon dehors aligné sur le
 bord gauche, sinon dehors centré, sinon retours à la ligne (dedans = en haut pour un
 grand encadré, en bas pour un imbriqué ; dehors = au-dessus / en dessous). Deux grands
-encadrés qui se chevauchent dans le temps vont sur des voies parallèles, reliées à la
-ligne de vie par une piste ; celui marqué `"prioritaire": 1` reste sur la ligne de vie
+encadrés qui se relaient (chevauchement d'au plus la moitié du plus court) se recouvrent
+sur la ligne de vie ; au-delà, ils vont sur des voies parallèles, reliées à la ligne par
+une piste ; celui marqué `"prioritaire": 1` reste sur la ligne de vie
 (à défaut, celui qui commence en premier). Ce qui commence après aujourd'hui est en pointillés ; les
 branches du futur partent du dernier élément prévu. Les légendes des nœuds sont placées
 par étages, en haut puis en bas. Un clic ouvre le programme associé ; sans programme, il fait défiler jusqu'à

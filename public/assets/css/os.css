@@ -1809,6 +1809,15 @@ canvas.px {
   border-style: dashed;
 }
 
+/* période en cours, sans date de fin : l'encadré s'estompe vers la droite */
+.tl__open-fill stop {
+  stop-color: rgb(165 113 255 / 14%);
+}
+
+.tl__open-stroke stop {
+  stop-color: var(--violet);
+}
+
 /* encadrés : plus profonds = plus marqués */
 .tl__box rect {
   fill: rgb(165 113 255 / 5%);
