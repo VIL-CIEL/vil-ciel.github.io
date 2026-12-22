@@ -10,8 +10,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.1.0** (`main`, `public/version.json`), publiée le
-  2026-12-18. Un commit publié sur `main` = une version taguée
+- Version en ligne : **v2.1.1** (`main`, `public/version.json`), publiée le
+  2026-12-22. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
   d'exploitation fictif, chaque projet est un programme avec une animation pixel art
@@ -35,6 +35,9 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-22 : v2.1.1, école de la rentrée 2027 affichée « À préciser » (frise, version
+  texte, Profil). CPE Lyon devient une période passée, études suspendues. Vérifié dans
+  Chrome, sur ordinateur et en taille mobile (aucun chevauchement de textes, console vide).
 - 2026-12-18 : v2.1.0, situation à jour. Frise : emploi actuel sans date de fin (encadré qui
   s'estompe), CPE en pause avec place conservée pour 2027. Une première version mettait CPE
   sur une voie parallèle : peu lisible pour un mois de chevauchement, remplacée par deux

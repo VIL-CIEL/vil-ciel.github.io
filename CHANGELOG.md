@@ -5,6 +5,12 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.1.1] - 2026-12-22
+
+### Modifié
+- Profil et parcours : l'école de la rentrée 2027 est affichée « À préciser ». CPE Lyon
+  devient une période passée (septembre à novembre 2026, études suspendues).
+
 ## [2.1.0] - 2026-12-18
 
 ### Ajouté
