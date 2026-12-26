@@ -16,7 +16,7 @@ code. Style rétro / terminal, base sombre et accent violet.
 Programmes :
 
 - **Qui je suis** : Profil, Parcours, CV, Contact.
-- **Projets** : vue d'ensemble en cartes, puis Plugins DAP Pymodaq, stage IHM Pymodaq, TVA Dashboard, CC Radio System,
+- **Projets** : vue d'ensemble en cartes, puis plugins Raspberry Pi pour PyMoDAQ (DAP), application du banc d'essai (stage), TVA Dashboard, CC Radio System,
   jeu UnderCore (Unity), jeu TaleUnder (Pygame), recherche textuelle, API REST de devis,
   ce portfolio.
 - **Bénévolat** : serveur Minecraft communautaire.
@@ -44,24 +44,12 @@ Aucune dépendance d'exécution, aucun backend, aucune étape de build.
 
 ## Mention IA
 
-Ce portfolio a été conçu et développé avec l'assistance d'outils d'intelligence
-artificielle, utilisés comme de véritables **outils de productivité**. C'est une démarche
-assumée : l'IA fait aujourd'hui partie intégrante du métier de développeur, et je choisis
-de **m'y adapter et de la maîtriser** plutôt que de l'ignorer.
+Le code de ce portfolio a été écrit avec l'IA, et c'est un choix assumé. J'ai fixé les
+règles, choisi l'organisation, tranché les décisions de conception et validé chaque
+version. Je vérifie l'organisation du projet et le résultat, plutôt que chaque ligne.
 
-Ce qui fait la différence, c'est l'usage : je me **documente en profondeur** sur ces
-outils pour les exploiter avec discernement. L'IA accélère la mise en œuvre — elle ne
-remplace ni la conception, ni les décisions techniques, ni la compréhension du code. La
-très grande majorité des **fonctionnalités** et de la **stack technique** employées ici
-me sont familières : je sais ce qui a été construit, pourquoi, et comment le faire évoluer
-et le maintenir.
-
-Concrètement, un projet de cette envergure représente normalement **5 à 7 semaines de
-travail à temps plein** (plusieurs mois en parallèle de mes études). En m'appuyant sur
-l'IA, je l'ai réalisé en une fraction de ce temps, en concentrant mon énergie sur
-l'**architecture**, la **qualité** et les **détails** plutôt que sur les tâches
-répétitives. C'est exactement le gain de productivité que je recherche dans un
-environnement de travail moderne.
+Les règles et les décisions sont écrites dans [ARCHITECTURE.md](ARCHITECTURE.md) et
+[SPRINTS.md](SPRINTS.md), et les changements dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Structure du projet
 

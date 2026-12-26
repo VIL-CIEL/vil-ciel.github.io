@@ -9,9 +9,11 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 
 ### Ajouté
 - Fenêtre « Projets » : une carte par projet (image, une phrase, cadre, technologies).
+- Profil : emploi actuel détaillé, langues, mobilité, bénévolat et loisirs.
 - Compétences dans l'accueil et le Profil, courte description sous chaque icône.
 
 ### Modifié
+- Rôle de l'IA : même explication dans le Profil, la page du portfolio et le README.
 - Accueil : `LISEZ-MOI.txt` devient `README.md` et présente d'abord le profil.
 - Rubrique « Qui je suis » en premier (profil, parcours, CV, contact) ; encadré Profil mis
   en avant, avec contrat, école et rythme.
