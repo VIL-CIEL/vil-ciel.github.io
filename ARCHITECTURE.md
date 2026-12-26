@@ -85,7 +85,8 @@ exposé dans le site.
   dessiné sur un canvas, puis **statique**. Source : la bannière
   (`assets/img/fond-banniere.webp`), convertie en ASCII par correspondance de forme
   (6 zones circulaires par caractère, comparées aux 95 caractères ASCII dessinés dans
-  la police du site) avec renforcement du contraste. La zone des logos est détectée
+  la police du site). La taille des caractères suit l'écran pour viser
+  380 colonnes dans le bloc de logos (`MIN_COLS`). La zone des logos est détectée
   automatiquement : remplacer l'image suffit.
 - Icônes dessinées une fois sur des canvas 16×16 agrandis sans lissage
   (`image-rendering: pixelated`).

@@ -5,6 +5,14 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.4.0] - 2026-12-26
+
+### Modifié
+- Fond d'écran : le bloc de logos vise 380 caractères de large même quand l'écran
+  est petit (la taille des caractères s'adapte, avec un minimum de 4 pixels). Les logos,
+  dont le mot « Arcadia », se lisent sur ordinateur portable comme sur grand écran.
+- Bloc de logos élargi jusqu'à 96 % de l'écran.
+
 ## [2.3.0] - 2026-12-26
 
 ### Ajouté

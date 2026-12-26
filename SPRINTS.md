@@ -10,7 +10,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.3.0** (`main`, `public/version.json`), publiée le
+- Version en ligne : **v2.4.0** (`main`, `public/version.json`), publiée le
   2026-12-26. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
@@ -32,6 +32,12 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.4.0, fond d'écran plus fin. La police fixe de 8 px ne laissait que
+  210 colonnes environ au bloc de logos sur un écran de 1280 px, d'où un « Arcadia » illisible.
+  La police est maintenant calculée pour viser 380 colonnes, entre 4 px réels et 8 px.
+  Renforcement du contraste retiré : il amincissait les traits. Essai à
+  500 colonnes écarté par choix : trop fin, l'ASCII ne se voyait plus. Vérifié dans
+  Chrome de 1024 à 2560 px et en taille mobile, lint propre.
 - 2026-12-26 : v2.3.0, sprint H-2. Signature « Compte long · version » lue dans
   `version.json`, donc plus aucun numéro de version écrit à la main dans la page. Calcul
   contrôlé sur des dates connues. Commandes `date` et `about`. Vérifié dans Chrome, sur

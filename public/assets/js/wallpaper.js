@@ -8,8 +8,15 @@
   // Niveaux de violet, du plus discret au plus visible (0 = vide).
   const SHADES = [null, '#221932', '#2e2145', '#3f2c60', '#56398a', '#6f4cb5', '#8a63db'];
   const FONT_FAMILY = '"IBM Plex Mono", consolas, monospace';
-  // police fine pour garder le détail des logos
-  const FONT_SIZE = 8;
+  // Le bloc de logos vise MIN_COLS caractères de large : sur un écran étroit, la
+  // police rétrécit au lieu de perdre du détail. Sur un grand écran elle s'arrête à
+  // FONT_MAX, et le nombre de caractères augmente avec la place.
+  const MIN_COLS = 380;
+  const FONT_MAX = 8;
+  // Pas d'une case, en em : l'air entre les lignes laisse voir le fond sombre
+  const STEP_X = 0.6; // chasse de Plex Mono
+  const STEP_Y = 1.25;
+  const FONT_MIN = 4; // en pixels réels de l'écran : en dessous, les traits se brouillent
 
   /* =====================================================================
      Conversion image → ASCII par correspondance de forme
@@ -24,7 +31,6 @@
     [0.28, 0.78], [0.72, 0.86],
   ];
   const RADIUS = 0.3; // rayon des zones, relatif à la largeur d'une case
-  const CONTRAST = 2.2; // exposant du renforcement de contraste
   const CHARSET = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i));
 
   // Pour une grille de gw×gh échantillons couvrant une case de cw×ch pixels,
@@ -50,7 +56,7 @@
   function buildGlyphs(cell, size) {
     const key = cell.width.toFixed(2) + 'x' + cell.height + '@' + size;
     if (glyphs && glyphs.key === key) return glyphs;
-    const K = 4; // sur-échantillonnage
+    const K = Math.max(4, Math.ceil(32 / size)); // sur-échantillonnage
     const w = Math.round(cell.width * K);
     const h = Math.round(cell.height * K);
     const c = document.createElement('canvas');
@@ -87,7 +93,7 @@
   // Remplacer le fichier suffit : la zone des logos est détectée automatiquement.
   const BANNER_SRC = 'assets/img/fond-banniere.webp';
   const LOGO_HEIGHT = 0.62; // hauteur max du bloc de logos, en part de l'écran
-  const LOGO_WIDTH = 0.8; // largeur max du bloc de logos
+  const LOGO_WIDTH = 0.96; // largeur max du bloc de logos, en part de l'écran
   const LOGO_LUM = 30; // en dessous : trait sombre des logos (le dégradé ne descend pas sous ~35)
   const SUB = 6; // échantillons par axe et par case
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -140,6 +146,13 @@
     });
   }
 
+  // Taille de police qui donne MIN_COLS caractères au bloc de logos sur cet écran.
+  function fontSize(cssW, cssH, dpr) {
+    const width = Math.min(cssW * LOGO_WIDTH, (cssH * LOGO_HEIGHT * logoBox.w) / logoBox.h);
+    const size = width / MIN_COLS / STEP_X;
+    return Math.min(FONT_MAX, Math.max(FONT_MIN / dpr, size));
+  }
+
   function banner(cols, rows, cell, size) {
     const iw = bannerImg.naturalWidth;
     const box = logoBox;
@@ -156,7 +169,7 @@
     // bloc de logos, à la bonne proportion (cases plus hautes que larges)
     let hCells = Math.round(rows * LOGO_HEIGHT);
     let wCells = Math.round((hCells * cell.height * box.w) / box.h / cell.width);
-    const maxW = cols < 120 ? cols - 4 : cols * LOGO_WIDTH; // mobile : toute la largeur
+    const maxW = cols * LOGO_WIDTH;
     if (wCells > maxW) {
       wCells = Math.round(maxW);
       hCells = Math.round((wCells * cell.width * box.h) / box.w / cell.height);
@@ -172,7 +185,7 @@
     const ld = lctx.getImageData(0, 0, lc.width, lc.height).data;
     // « encre » de chaque échantillon : trait sombre sur fond bleu
     const ink = new Float32Array(lc.width * lc.height);
-    for (let i = 0; i < ink.length; i++) ink[i] = Math.min(1, Math.max(0, (55 - lumAt(ld, i * 4)) / 45));
+    for (let i = 0; i < ink.length; i++) ink[i] = Math.min(1, Math.max(0, (55 - lumAt(ld, i * 4)) / 30));
 
     const zones = zoneSamples(SUB, SUB, cell.width, cell.height);
     const cache = new Map();
@@ -191,10 +204,8 @@
             if (v[z] > max) max = v[z];
           });
           if (max >= 0.06) {
-            // contraste : les zones faibles s'effacent devant les fortes
             let key = 0;
             for (let z = 0; z < 6; z++) {
-              v[z] = (v[z] / max) ** CONTRAST * max;
               key = key * 16 + Math.min(15, (v[z] * 16) | 0);
             }
             let best = cache.get(key);
@@ -211,7 +222,7 @@
               cache.set(key, best);
             }
             if (best > 0) {
-              grid.push([CHARSET[best], max > 0.55 ? 6 : 5]);
+              grid.push([CHARSET[best], max > 0.3 ? 6 : 5]);
               continue;
             }
           }
@@ -229,8 +240,7 @@
   }
 
   /* ---------- dessin sur canvas (une passe par teinte) ---------- */
-  function paint(canvas, grid, cols, rows, cell, size, cssW, cssH) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function paint(canvas, grid, cols, cell, size, cssW, cssH, dpr) {
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     const ctx = canvas.getContext('2d');
@@ -265,25 +275,24 @@
       pending = true;
       return;
     }
-    const size = FONT_SIZE;
     const cssW = canvas.clientWidth;
     const cssH = canvas.clientHeight;
     // canvas pas encore affiché : il sera dessiné quand il aura une taille
     if (!cssW || !cssH) return;
-    const key = cssW + 'x' + cssH;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const key = cssW + 'x' + cssH + '@' + dpr;
     if (!force && key === lastSize) return;
     drawing = true;
     try {
       // la police doit être chargée avant de mesurer les caractères
-      if (document.fonts) await document.fonts.load(`${size}px "IBM Plex Mono"`).catch(() => {});
+      if (document.fonts) await document.fonts.load(`${FONT_MAX}px "IBM Plex Mono"`).catch(() => {});
       await loadBanner();
-      const ctx = canvas.getContext('2d');
-      ctx.font = `${size}px ${FONT_FAMILY}`;
-      const cell = { width: ctx.measureText('M').width || size * 0.6, height: Math.ceil(size * 1.15) };
+      const size = fontSize(cssW, cssH, dpr);
+      const cell = { width: size * STEP_X, height: Math.round(size * STEP_Y * dpr) / dpr };
       const cols = Math.ceil(cssW / cell.width) + 1;
       const rows = Math.ceil(cssH / cell.height) + 1;
       const grid = banner(cols, rows, cell, size);
-      paint(canvas, grid, cols, rows, cell, size, cssW, cssH);
+      paint(canvas, grid, cols, cell, size, cssW, cssH, dpr);
       lastSize = key;
     } catch (err) {
       // image absente : le plan reste sur sa couleur de fond
