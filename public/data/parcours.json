@@ -43,7 +43,7 @@
     {
       "id": "stage",
       "dans": "bts1",
-      "titre": "Stage — CETHIL",
+      "titre": "Stage au CETHIL",
       "sous_titre": "8 semaines",
       "debut": "2025-05-19",
       "fin": "2025-07-11",
@@ -61,19 +61,19 @@
       "id": "dap",
       "dans": "bts2",
       "titre": "Projet DAP",
-      "sous_titre": "Projet d'examen E6",
+      "sous_titre": "Projet de fin de BTS",
       "debut": "2026-02",
       "fin": "2026-06-20",
       "programme": "dap",
-      "description": "Plugins Raspberry Pi pour PyMoDAQ, en équipe de 4, avec le CETHIL."
+      "description": "DAP, dispositif d'acquisition et de pilotage : plugins Raspberry Pi pour PyMoDAQ, en équipe de 4, avec le CETHIL."
     },
     {
       "id": "cpe",
       "titre": "CPE Lyon",
-      "sous_titre": "Études suspendues",
+      "sous_titre": "Reprise en sept. 2027",
       "debut": "2026-09",
       "fin": "2026-11",
-      "description": "Trois premiers mois du cursus informatique et réseaux de communication, en tant que stagiaire de la formation professionnelle. Suspension depuis le 1er décembre 2026, reprise prévue en septembre 2027 avec un contrat d'apprentissage."
+      "description": "Trois premiers mois du cursus informatique et réseaux de communication, en tant que stagiaire de la formation professionnelle. Études suspendues depuis le 1er décembre 2026, faute de contrat d'alternance. Reprise prévue en septembre 2027, sous réserve d'un contrat signé."
     },
     {
       "id": "pma",

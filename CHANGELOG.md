@@ -21,6 +21,9 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
   (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
 
 ### Corrigé
+- Incohérences entre pages : cadre des projets, dates du projet de fin de BTS, technologies,
+  sauvegarde du stage. DAP et IHM sont expliqués, « Suite possible » devient « Objectif ».
+- Études à CPE Lyon : motif de la suspension et condition de la reprise indiqués.
 - Serveur communautaire : identifiant neutre (`/#serveur`).
 - Lieu des PyMoDAQ Days : Orsay, et non Paris.
 - `README.md` : la partie en anglais est la traduction du texte français, sans rien de plus

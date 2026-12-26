@@ -464,7 +464,7 @@
       width: W,
       height: H,
       role: 'img',
-      'aria-label': 'Frise du parcours : périodes en encadrés, activités en parallèle sur une voie à part, projets courts en points sur la ligne, éléments prévus en pointillés et suite possible.',
+      'aria-label': 'Frise du parcours : périodes en encadrés, activités en parallèle sur une voie à part, projets courts en points sur la ligne, éléments prévus en pointillés et objectif 2027.',
     });
     const defs = el('defs');
     svg.append(defs);
