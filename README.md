@@ -3,13 +3,13 @@
 Portfolio web personnel de Fabien Villedieu (développeur logiciel, BTS CIEL).
 Site **statique** déployé via **GitHub Pages**.
 
-> Version en ligne : **v2.0.0**, l'interface « OS personnel ». Avancement dans
+> Version en ligne : **v2.2.0**, l'interface « OS personnel », nommée HEKA. Avancement dans
 > [SPRINTS.md](SPRINTS.md).
 
 ## Aperçu
 
 Le portfolio v2 prend la forme d'un **système d'exploitation fictif** : un court
-démarrage, puis un bureau où **chaque projet est un programme**. Ouvrir un programme
+démarrage, puis un plan où **chaque projet est un programme**. Ouvrir un programme
 affiche une fenêtre qui présente le projet, avec une animation en pixel art dessinée en
 code. Style rétro / terminal, base sombre et accent violet.
 
@@ -22,7 +22,7 @@ Programmes :
 - **Bénévolat** — serveur Minecraft communautaire.
 
 Chaque fenêtre a sa propre adresse (`/#dap`, `/#ihm`…) pour partager un projet
-directement. Sur mobile, le bureau devient un écran d'accueil et les fenêtres
+directement. Sur mobile, le plan devient un écran d'accueil et les fenêtres
 s'ouvrent en plein écran.
 
 Le statut affiché (recherche d'alternance, date de début, école, rythme, zone…) est
@@ -67,7 +67,7 @@ environnement de travail moderne.
 ```
 portfolio/
 ├── public/                      # Tout ce qui est servi sur le web (racine du site)
-│   ├── index.html               # Le bureau : boot, icônes, fenêtres, barre des tâches
+│   ├── index.html               # Le plan : boot, icônes, fenêtres, barre des tâches
 │   ├── 404.html                 # Page d'erreur (racine requise par GitHub Pages)
 │   ├── robots.txt / sitemap.xml # Référencement
 │   ├── version.json             # Version publiée

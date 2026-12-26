@@ -21,7 +21,7 @@
   function build(win) {
     const app = win.dataset.app;
     const bar = el('div', 'win__bar');
-    const back = el('button', 'win__back', '← Bureau');
+    const back = el('button', 'win__back', '← Plan');
     back.type = 'button';
     back.dataset.act = 'close';
     const btns = el('div', 'win__btns');
@@ -205,13 +205,15 @@
     return true;
   }
 
+  // rubriques du menu ; le démarrage y compte ses programmes
+  const SECTIONS = [
+    ['Projets', ['dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio']],
+    ['Bénévolat', ['arcadia']],
+    ['Personnel', ['lisezmoi', 'profil', 'parcours', 'cv', 'contact', 'terminal']],
+  ];
+
   function buildStart() {
     const list = $('#start-list');
-    const SECTIONS = [
-      ['Projets', ['dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio']],
-      ['Bénévolat', ['arcadia']],
-      ['Personnel', ['lisezmoi', 'profil', 'parcours', 'cv', 'contact', 'terminal']],
-    ];
     SECTIONS.forEach(([title, apps]) => {
       list.append(el('div', 'start__section', title));
       apps.forEach((app) => {
@@ -295,11 +297,11 @@
       status: () => `statut : ${FV.profile.statut}\ndébut  : ${FV.profile.debut}\nzone   : ${FV.profile.zone}`,
       neofetch: () =>
         [
-          '    /\\      fabien@fv-os',
-          '   /  \\     ------------',
-          '  / FV \\    OS       : FV-OS 2.0 (HTML · CSS · JS)',
+          '    /\\      fabien@heka',
+          '   /  \\     -----------',
+          '  /HEKA\\    OS       : HEKA 2.2 (HTML · CSS · JS)',
           '  \\    /    Hôte     : GitHub Pages',
-          '   \\  /     Shell    : fv-sh',
+          '   \\  /     Shell    : heka-sh',
           `    \\/      Diplôme  : ${FV.profile.diplome}`,
           '            Langages : Python · C# · TypeScript · JS · Lua',
           `            Statut   : ${FV.profile.statut}`,
@@ -346,7 +348,7 @@
       if (cmd === 'open') reply = apps.includes(arg) ? openApp(arg) : `programme introuvable : ${arg0 || '?'} — tapez ls`;
       else if (Object.hasOwn(CMD, cmd)) reply = CMD[cmd]();
       else reply = `commande inconnue : ${cmd} — tapez help`;
-      if (reply !== null) out.textContent += `fv> ${raw}\n${reply}\n`;
+      if (reply !== null) out.textContent += `heka> ${raw}\n${reply}\n`;
       term.scrollTop = term.scrollHeight;
     });
   }
@@ -355,6 +357,7 @@
   FV.windows = {
     open,
     close,
+    sections: SECTIONS,
     init() {
       $$('.win').forEach(build);
       buildStart();

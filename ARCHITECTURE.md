@@ -26,8 +26,8 @@ fichiers sont livrés tels quels.
 
 - **Boot** : séquence courte (≈2,5 s), passable (bouton, Échap, Entrée), jouée seulement
   à la première visite (`localStorage`). La classe `is-booting` est posée dès le `<head>`
-  pour éviter tout flash du bureau.
-- **Bureau** : icônes de programmes (Système / Projets / Bénévolat), encadré Profil
+  pour éviter tout flash du plan.
+- **Plan** (écran principal) : icônes de programmes (Système / Projets / Bénévolat), encadré Profil
   (statut, début, domaine, zone), fond d'écran ASCII.
 - **Barre des tâches** : menu, fenêtres ouvertes, raccourci de téléchargement du CV,
   statut, heure de Lyon.
@@ -37,13 +37,13 @@ fichiers sont livrés tels quels.
 - **Adresses** : chaque fenêtre a son ancre (`/#dap`) ; ouvrir une fenêtre met l'adresse
   à jour (`history.replaceState`), une adresse avec ancre ouvre la fenêtre au chargement.
 - **Mobile** (≤ 760 px) : écran d'accueil (grille d'icônes) et fenêtres plein écran avec
-  bouton « ← Bureau ».
+  bouton « ← Plan ».
 
 ## Organisation des fichiers
 
 ```
 public/                          # Racine web (seul dossier publié)
-├── index.html                   # Le bureau et toutes les fenêtres
+├── index.html                   # Le plan et toutes les fenêtres
 ├── 404.html                     # Page d'erreur (chemins absolus)
 ├── robots.txt, sitemap.xml      # Référencement
 ├── version.json                 # Version publiée
@@ -98,7 +98,7 @@ exposé dans le site.
   pixel. Les images/s s'affichent dans la barre d'état de chaque fenêtre et
   `FV.scenes.stats` donne le coût (ms de JS par seconde). Une scène par fenêtre de
   projet : `dap`, `lab` (stage), `plain` (bénévolat), `tva`, `rsmp`, `unity`, `pygame`,
-  `recherche`, `devis`, `folio` (le bureau en miniature, redessiné dans sa propre fenêtre
+  `recherche`, `devis`, `folio` (le plan en miniature, redessiné dans sa propre fenêtre
   à partir de l'image précédente). Les textes des scènes utilisent la police 3×5 de
   `core.js` (majuscules, chiffres, quelques signes) ; le coin haut gauche est laissé libre
   pour l'étiquette « SIM // … ».

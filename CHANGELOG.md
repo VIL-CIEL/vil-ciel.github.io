@@ -5,6 +5,18 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.2.0] - 2026-12-26
+
+### Modifié
+- Le système s'appelle **HEKA** : démarrage, menu, terminal (`heka-sh`), `neofetch`,
+  barre des tâches (mot en violet, visible aussi sur mobile), image de partage.
+- Nouveau favicon : un H violet en pixels.
+- « Plan » remplace « bureau » partout (bouton des fenêtres, page 404, démarrage).
+
+### Corrigé
+- Le démarrage annonçait 8 programmes au lieu de 9 : le nombre est maintenant compté
+  à partir du menu.
+
 ## [2.1.1] - 2026-12-22
 
 ### Modifié

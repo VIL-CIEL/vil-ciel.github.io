@@ -1,5 +1,5 @@
 /* =====================================================================
-   Démarrage : séquence de boot, horloge, statut, puis ouverture du bureau.
+   Démarrage : séquence de boot, horloge, statut, puis ouverture du plan.
    Chargé en dernier (dépend de core, icons, wallpaper, windows).
    ===================================================================== */
 'use strict';
@@ -34,13 +34,14 @@
     bar.style.width = '0';
     name.classList.remove('is-on');
 
+    const count = (section) => FV.windows.sections.find(([title]) => title === section)[1].length;
     const LINES = [
-      ['FV-BIOS v2.0 · Fabien Villedieu', ''],
-      ['MÉMOIRE ...... 8 programmes, 1 bénévolat', 'OK'],
+      ['HEKA-BIOS v2.2 · Fabien Villedieu', ''],
+      [`MÉMOIRE ...... ${count('Projets')} programmes, ${count('Bénévolat')} bénévolat`, 'OK'],
       ['RÉSEAU ....... github.com/VIL-CIEL', 'OK'],
       ['PROFIL ....... ' + FV.profile.diplome, 'OK'],
       ['STATUT ....... ' + FV.profile.statut.toLowerCase(), 'OUVERT'],
-      ['Chargement du bureau', ''],
+      ['Chargement du plan', ''],
     ];
     let index = 0;
     let stopped = false;

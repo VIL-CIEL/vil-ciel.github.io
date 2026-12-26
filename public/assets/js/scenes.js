@@ -1146,7 +1146,7 @@
   };
 
   /* =====================================================================
-     Ce portfolio : le bureau, dans une fenêtre du bureau (mise en abyme)
+     Ce portfolio : le plan, dans une fenêtre du plan (mise en abyme)
      ===================================================================== */
   SCENES.folio = () => {
     const R = FV.rng(5);

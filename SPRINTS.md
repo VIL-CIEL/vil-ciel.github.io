@@ -10,8 +10,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.1.1** (`main`, `public/version.json`), publiée le
-  2026-12-22. Un commit publié sur `main` = une version taguée
+- Version en ligne : **v2.2.0** (`main`, `public/version.json`), publiée le
+  2026-12-26. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
   d'exploitation fictif, chaque projet est un programme avec une animation pixel art
@@ -20,12 +20,12 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - Fond d'écran : la bannière source (`assets/img/fond-banniere.webp`, 3168×792)
   convertie en ASCII.
 - Le statut affiché vient de `public/data/profile.json`.
-- ⬜ **Nom du système : HEKA** (le nom du portfolio, pas un nom public). Plan en deux
-  sprints, bloc « HEKA » plus bas.
+- 🚧 **Nom du système : HEKA** (le nom du portfolio, pas un nom public). H-1 fait, reste
+  H-2, bloc « HEKA » plus bas.
 
 ## Prochaines étapes
 
-- [ ] **Sprint H-1 : le système s'appelle HEKA** (v2.2.0), puis H-2 (v2.3.0).
+- [ ] **Sprint H-2 : version en Compte long maya** (v2.3.0).
 - [ ] Nouveau projet : site web réalisé en entreprise. Texte et captures à faire valider
       par l'entreprise avant toute publication.
 - [ ] Photo de groupe des PyMoDAQ Days, quand elle sera mise en ligne.
@@ -35,6 +35,10 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.2.0, sprint H-1. Le système s'appelle HEKA dans toute l'interface, « plan »
+  remplace « bureau », favicon en H, image de partage reprise. Les rubriques du menu sont
+  sorties de `buildStart` pour que le démarrage compte lui-même ses programmes. Vérifié dans
+  Chrome, sur ordinateur et en taille mobile, lint propre.
 - 2026-12-22 : v2.1.1, école de la rentrée 2027 affichée « À préciser » (frise, version
   texte, Profil). CPE Lyon devient une période passée, études suspendues. Vérifié dans
   Chrome, sur ordinateur et en taille mobile (aucun chevauchement de textes, console vide).
@@ -243,19 +247,19 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ---
 
-## ⬜ HEKA : nom du système (v2.2.0 et v2.3.0)
+## 🚧 HEKA : nom du système (v2.2.0 et v2.3.0)
 
 HEKA : dieu égyptien de la magie, la force par laquelle les paroles du créateur
 devenaient réelles, autrement dit ce que fait le code.
 
-### ⬜ Sprint H-1 : le système s'appelle HEKA (v2.2.0)
-- [ ] Textes du système : démarrage actuel au nom de HEKA (« HEKA-BIOS »), « heka-sh » pour
+### ✅ Sprint H-1 : le système s'appelle HEKA (v2.2.0)
+- [x] Textes du système : démarrage actuel au nom de HEKA (« HEKA-BIOS »), « heka-sh » pour
       le terminal, menu ◆ et `neofetch`.
-- [ ] Mot HEKA en violet (VT323) à la place de « FV » dans la barre des tâches ; favicon
+- [x] Mot HEKA en violet (VT323) à la place de « FV » dans la barre des tâches ; favicon
       réduit à un H ; image de partage régénérée.
-- [ ] « Plan » remplace « bureau » partout où c'est visible (bouton des fenêtres, page 404,
+- [x] « Plan » remplace « bureau » partout où c'est visible (bouton des fenêtres, page 404,
       fenêtre du portfolio, démarrage), puis dans les commentaires et la documentation.
-- [ ] Nombre de programmes du démarrage calculé à partir du menu (8 affichés, 9 réels).
+- [x] Nombre de programmes du démarrage calculé à partir du menu (8 affichés, 9 réels).
 
 ### ⬜ Sprint H-2 : version en Compte long maya (v2.3.0)
 - [ ] `FV.longCount(date)` dans `core.js` : jour julien − 584 283 (corrélation GMT),

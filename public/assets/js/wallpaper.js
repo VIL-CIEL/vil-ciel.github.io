@@ -286,7 +286,7 @@
       paint(canvas, grid, cols, rows, cell, size, cssW, cssH);
       lastSize = key;
     } catch (err) {
-      // image absente : le bureau reste sur sa couleur de fond
+      // image absente : le plan reste sur sa couleur de fond
       console.warn('Fond d\'écran :', err);
     } finally {
       drawing = false;

@@ -387,6 +387,7 @@ canvas.px {
 
 .boot__name {
   margin-top: 26px;
+  color: var(--violet);
   font-size: clamp(42px, 8vw, 84px);
   line-height: 1;
   letter-spacing: 0.06em;
@@ -431,7 +432,7 @@ canvas.px {
 }
 
 /* =====================================================================
-   Bureau
+   Plan (écran principal)
    ===================================================================== */
 .desk {
   position: relative;
@@ -457,7 +458,7 @@ canvas.px {
   pointer-events: none;
 }
 
-/* repères "plan technique" aux coins du bureau */
+/* repères "plan technique" aux coins de l'écran */
 .desk::before,
 .desk::after {
   content: "";
@@ -712,6 +713,7 @@ canvas.px {
   border: 0;
   border-right: 1px solid var(--line);
   background: none;
+  color: var(--violet);
   font-family: var(--crt);
   font-size: 22px;
   letter-spacing: 0.08em;
@@ -852,6 +854,7 @@ canvas.px {
 
 .start__title {
   margin: 0;
+  color: var(--violet);
   padding: 4px 16px 10px;
   border-bottom: 1px solid var(--line);
   font-family: var(--crt);
@@ -2153,7 +2156,6 @@ canvas.px {
   }
 
   .taskbar__tasks,
-  .taskbar__start span,
   .taskbar__status span:last-child {
     display: none;
   }
