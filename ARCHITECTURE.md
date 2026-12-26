@@ -122,7 +122,7 @@ exposé dans le site.
 - La frise est navigable au clavier (Tab puis Entrée sur un nœud) et doublée d'une
   version texte. La sortie du terminal est annoncée aux lecteurs d'écran (`aria-live`).
 - Contrastes vérifiés : textes secondaires ≥ 4,5:1 sur tous les fonds.
-- Résumé en anglais (`lang="en"`) dans README.md (accueil) et avec la commande `en` du terminal.
+- Traduction anglaise de l'accueil (`lang="en"`) dans README.md (accueil) et avec la commande `en` du terminal.
 - Les fenêtres ont `role="dialog"` et un nom accessible ; les éléments décoratifs
   (fond ASCII, icônes, scènes) sont `aria-hidden`.
 - Sans JavaScript, toutes les fenêtres s'affichent les unes sous les autres.

@@ -22,6 +22,8 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 
 ### Corrigé
 - Lieu des PyMoDAQ Days : Orsay, et non Paris.
+- `README.md` : la partie en anglais est la traduction du texte français, sans rien de plus
+  (commande `en` du terminal comprise).
 
 ## [2.4.2] - 2026-12-26
 
