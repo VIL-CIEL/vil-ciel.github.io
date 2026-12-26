@@ -22,7 +22,10 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 - Fenêtre du portfolio : architecture du code, décisions, cadrage de l'IA, problèmes
   rencontrés.
 - Recherche précisée : contrat d'apprentissage de 3 ans dès septembre 2027, avec CPE Lyon
-  (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
+  (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, CV).
+
+### Retiré
+- Résumé en anglais de l'accueil et commande `en` du terminal.
 
 ### Corrigé
 - Incohérences entre pages : cadre des projets, dates du projet de fin de BTS, technologies,
@@ -30,8 +33,6 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 - Études à CPE Lyon : motif de la suspension et condition de la reprise indiqués.
 - Serveur communautaire : identifiant neutre (`/#serveur`).
 - Lieu des PyMoDAQ Days : Orsay, et non Paris.
-- `README.md` : la partie en anglais est la traduction du texte français, sans rien de plus
-  (commande `en` du terminal comprise).
 - Projets PyMoDAQ : titres et descriptions qui distinguent les plugins Raspberry Pi (BTS) de
   l'application du banc d'essai (stage).
 - Plugin Raspberry Pi : intégré au dépôt officiel de PyMoDAQ, pas encore dans la version PyPI.

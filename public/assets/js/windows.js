@@ -323,7 +323,6 @@
           'neofetch      fiche système',
           'date          aujourd\'hui, aussi en Compte long maya',
           'about         HEKA : le nom et la version',
-          'en            README in English',
           'clear         efface l\'écran',
         ].join('\n'),
       ls: () => apps.map((a) => winOf(a)?.dataset.title).filter(Boolean).join('   '),
@@ -358,17 +357,6 @@
           '',
           `La version : ${FV.version.signature || 'inconnue'}`,
           'D\'abord la date de mise à jour en Compte long maya, qui compte les jours depuis le 11 août 3114 av. J.-C., puis le numéro de version.',
-        ].join('\n'),
-      en: () =>
-        [
-          'Hello, I\'m Fabien.',
-          'Software developer in Lyon, France, with a BTS CIEL degree. I\'m looking for a 3-year apprenticeship starting September 2027, with CPE Lyon, every other week in the company.',
-          '',
-          'Languages: Python, C++, C#, PHP, JavaScript, HTML, CSS, SQL (basics)',
-          'Frameworks: PyMoDAQ, Unity 2D, Pygame',
-          'Tools: Git, GitHub, GitLab, UML',
-          'Embedded: Raspberry Pi, Arduino',
-          'Learning: TypeScript',
         ].join('\n'),
       sudo: () => 'fabien n\'est pas dans le fichier sudoers. Cet incident sera signalé.',
       exit: () => {

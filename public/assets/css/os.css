@@ -1333,26 +1333,6 @@ canvas.px {
   font-size: 12.5px;
 }
 
-/* traduction anglaise de README.md, replié par défaut */
-.en {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line-2);
-}
-
-.en summary {
-  width: fit-content;
-  color: var(--violet);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.en[open] summary {
-  margin-bottom: 8px;
-}
-
 .meta {
   align-self: start;
   margin: 18px 0 0;
