@@ -227,11 +227,6 @@ canvas.px {
     radial-gradient(130% 100% at 50% 45%, transparent 60%, rgb(0 0 0 / 45%) 100%);
 }
 
-/* le balayage raye de gris la page blanche du CV : seule la vignette reste */
-:root:has(#w-cv.is-active) .crt-fx {
-  background: radial-gradient(130% 100% at 50% 45%, transparent 60%, rgb(0 0 0 / 45%) 100%);
-}
-
 /* =====================================================================
    Glitch — uniquement sur des événements (ouverture, fermeture, boot)
    ===================================================================== */
