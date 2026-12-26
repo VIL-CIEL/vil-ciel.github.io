@@ -37,7 +37,7 @@
     const count = (section) => FV.windows.sections.find(([title]) => title === section)[1].length;
     const LINES = [
       [['HEKA-BIOS', FV.version.number, '· Fabien Villedieu'].filter(Boolean).join(' '), ''],
-      [`MÉMOIRE ...... ${count('Projets')} programmes, ${count('Bénévolat')} bénévolat`, 'OK'],
+      [`MÉMOIRE ...... ${count('Projets') - 1} programmes, ${count('Bénévolat')} bénévolat`, 'OK'],
       ['RÉSEAU ....... github.com/VIL-CIEL', 'OK'],
       ['PROFIL ....... ' + FV.profile.diplome, 'OK'],
       ['STATUT ....... ' + FV.profile.statut.toLowerCase(), 'OUVERT'],

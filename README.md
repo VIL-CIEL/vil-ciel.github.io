@@ -15,11 +15,12 @@ code. Style rétro / terminal, base sombre et accent violet.
 
 Programmes :
 
-- **Système** — LISEZ-MOI (par où commencer), Profil, Parcours, CV, Contact, Terminal.
-- **Projets** — Plugins DAP Pymodaq, stage IHM Pymodaq, TVA Dashboard, CC Radio System,
+- **Qui je suis** : Profil, Parcours, CV, Contact.
+- **Projets** : vue d'ensemble en cartes, puis Plugins DAP Pymodaq, stage IHM Pymodaq, TVA Dashboard, CC Radio System,
   jeu UnderCore (Unity), jeu TaleUnder (Pygame), recherche textuelle, API REST de devis,
   ce portfolio.
-- **Bénévolat** — serveur Minecraft communautaire.
+- **Bénévolat** : serveur Minecraft communautaire.
+- **Système** : README.md (accueil : présentation et compétences), Terminal.
 
 Chaque fenêtre a sa propre adresse (`/#dap`, `/#ihm`…) pour partager un projet
 directement. Sur mobile, le plan devient un écran d'accueil et les fenêtres

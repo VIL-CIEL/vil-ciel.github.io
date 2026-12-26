@@ -127,7 +127,9 @@
   function place(win) {
     const desk = $('#desk');
     const width = win.offsetWidth;
-    const left = Math.max(16, Math.min(desk.clientWidth - width - 16, (desk.clientWidth - width) / 2 - 60 + (cascade % 5) * 34));
+    let left = Math.max(16, Math.min(desk.clientWidth - width - 16, (desk.clientWidth - width) / 2 - 60 + (cascade % 5) * 34));
+    // l'accueil laisse voir l'encadré Profil, même sur un écran étroit
+    if (win.dataset.app === 'lisezmoi') left = Math.max(16, Math.min(left, $('.widget').offsetLeft - width - 16));
     const top = Math.max(14, Math.min(40, 22 + (cascade % 5) * 26));
     win.style.left = left + 'px';
     win.style.top = top + 'px';
@@ -207,9 +209,10 @@
 
   // rubriques du menu ; le démarrage y compte ses programmes
   const SECTIONS = [
-    ['Projets', ['dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio']],
+    ['Qui je suis', ['profil', 'parcours', 'cv', 'contact']],
+    ['Projets', ['projets', 'dap', 'ihm', 'devis', 'tva', 'rsmp', 'unity', 'pygame', 'recherche', 'folio']],
     ['Bénévolat', ['arcadia']],
-    ['Personnel', ['lisezmoi', 'profil', 'parcours', 'cv', 'contact', 'terminal']],
+    ['Système', ['lisezmoi', 'terminal']],
   ];
 
   function buildStart() {
@@ -257,9 +260,9 @@
     term.addEventListener('click', () => {
       if (!window.getSelection()?.toString()) input.focus();
     });
-    const apps = ['dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio', 'arcadia', 'profil', 'parcours', 'cv', 'contact', 'lisezmoi'];
+    const apps = ['projets', 'dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio', 'arcadia', 'profil', 'parcours', 'cv', 'contact', 'lisezmoi'];
     // noms acceptés en plus des identifiants : open undercore, open taleunder…
-    const ALIAS = { undercore: 'unity', taleunder: 'pygame', stage: 'ihm', api: 'devis', radio: 'rsmp', portfolio: 'folio', benevolat: 'arcadia', minecraft: 'arcadia' };
+    const ALIAS = { readme: 'lisezmoi', 'readme.md': 'lisezmoi', undercore: 'unity', taleunder: 'pygame', stage: 'ihm', api: 'devis', radio: 'rsmp', portfolio: 'folio', benevolat: 'arcadia', minecraft: 'arcadia' };
     const PROJECTS = [
       ['dap', 'plugins PyMoDAQ pour cartes low-cost (projet de fin de BTS)'],
       ['ihm', 'stage au CETHIL : acquisition d\'un banc thermique'],
@@ -332,7 +335,7 @@
           'alongside the engineering programme at CPE Lyon.',
           'Highlights: PyMoDAQ plugins for low-cost boards (presented in English',
           'at PyMoDAQ Days 2026), lab internship at CETHIL, a TypeScript REST API,',
-          'a Firefox extension. Type "projets" or open LISEZ-MOI for more.',
+          'a Firefox extension. Type "projets" or open README.md for more.',
         ].join('\n'),
       sudo: () => 'fabien n\'est pas dans le fichier sudoers. Cet incident sera signalé.',
       exit: () => {

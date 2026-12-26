@@ -7,7 +7,14 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 
 ## [2.5.0] - 2026-12-26
 
+### Ajouté
+- Fenêtre « Projets » : une carte par projet (image, une phrase, cadre, technologies).
+- Compétences dans l'accueil et le Profil, courte description sous chaque icône.
+
 ### Modifié
+- Accueil : `LISEZ-MOI.txt` devient `README.md` et présente d'abord le profil.
+- Rubrique « Qui je suis » en premier (profil, parcours, CV, contact) ; encadré Profil mis
+  en avant, avec contrat, école et rythme.
 - Recherche précisée : contrat d'apprentissage de 3 ans dès septembre 2027, avec CPE Lyon
   (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
 

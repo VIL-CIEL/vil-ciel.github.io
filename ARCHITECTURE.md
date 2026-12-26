@@ -27,8 +27,8 @@ fichiers sont livrés tels quels.
 - **Boot** : séquence courte (≈2,5 s), passable (bouton, Échap, Entrée), jouée seulement
   à la première visite (`localStorage`). La classe `is-booting` est posée dès le `<head>`
   pour éviter tout flash du plan.
-- **Plan** (écran principal) : icônes de programmes (Système / Projets / Bénévolat), encadré Profil
-  (statut, début, domaine, zone), fond d'écran ASCII.
+- **Plan** (écran principal) : icônes de programmes (Qui je suis / Projets / Bénévolat / Système), encadré
+  Profil (contrat, début, école, rythme, zone), fond d'écran ASCII.
 - **Barre des tâches** : menu, fenêtres ouvertes, raccourci de téléchargement du CV,
   statut, heure de Lyon.
 - **Fenêtres** : une `<section class="win">` par programme, déplaçable, réductible,
@@ -122,7 +122,7 @@ exposé dans le site.
 - La frise est navigable au clavier (Tab puis Entrée sur un nœud) et doublée d'une
   version texte. La sortie du terminal est annoncée aux lecteurs d'écran (`aria-live`).
 - Contrastes vérifiés : textes secondaires ≥ 4,5:1 sur tous les fonds.
-- Résumé en anglais (`lang="en"`) dans LISEZ-MOI et avec la commande `en` du terminal.
+- Résumé en anglais (`lang="en"`) dans README.md (accueil) et avec la commande `en` du terminal.
 - Les fenêtres ont `role="dialog"` et un nom accessible ; les éléments décoratifs
   (fond ASCII, icônes, scènes) sont `aria-hidden`.
 - Sans JavaScript, toutes les fenêtres s'affichent les unes sous les autres.

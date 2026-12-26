@@ -33,7 +33,10 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 ## Journal
 
 - 2026-12-26 : v2.5.0, école choisie pour 2027 : CPE Lyon (IRC), 3 ans, une semaine sur
-  deux. « À préciser » disparaît partout.
+  deux. « À préciser » disparaît partout. Retour d'un premier visiteur : la présentation
+  était cachée sous « Système » et les projets ne se comprenaient pas d'un coup d'œil. D'où
+  la rubrique « Qui je suis », l'accueil `README.md`, la vue d'ensemble des projets et la
+  page du portfolio enrichie.
 - 2026-12-26 : v2.4.2, origine de l'API de devis corrigée : initiative personnelle après un
   entretien d'alternance, pas un livrable demandé.
 - 2026-12-26 : v2.4.1, CV 2027 en ligne à la place de la version 2026, sans numéro de
