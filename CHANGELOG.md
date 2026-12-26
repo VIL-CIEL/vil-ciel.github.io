@@ -15,6 +15,8 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 - Accueil : `LISEZ-MOI.txt` devient `README.md` et présente d'abord le profil.
 - Rubrique « Qui je suis » en premier (profil, parcours, CV, contact) ; encadré Profil mis
   en avant, avec contrat, école et rythme.
+- Fenêtre du portfolio : architecture du code, décisions, cadrage de l'IA, problèmes
+  rencontrés.
 - Recherche précisée : contrat d'apprentissage de 3 ans dès septembre 2027, avec CPE Lyon
   (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
 

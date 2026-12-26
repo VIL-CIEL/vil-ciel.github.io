@@ -719,20 +719,84 @@
             <div class="txt">
               <h3>Le principe</h3>
               <p>Un système d'exploitation fictif : chaque projet est un programme, avec sa fenêtre et une animation en pixel art. Le site remplace une première version plus classique, en pages.</p>
-              <h3>Sous le capot</h3>
+              <h3>Mon rôle : l'architecte</h3>
+              <p>J'ai choisi de faire ce site <strong>avec l'IA</strong>, et c'est elle qui a écrit le code. Je vérifie l'organisation du projet, les règles et le résultat, plutôt que chaque ligne. Pour moi, l'enjeu est là : s'appuyer sur l'IA pour aller plus vite, sans perdre le contrôle de ce qu'elle produit.</p>
+              <h3>Comment l'IA est cadrée</h3>
               <ul>
-                <li><strong>Aucune bibliothèque ni étape de build</strong> : des scripts classiques, un gestionnaire de fenêtres maison, une adresse par fenêtre (<code>/#dap</code>).</li>
-                <li><strong>Animations dessinées en code</strong>, toutes pilotées par une seule boucle qui ne dessine que ce qui est visible et dort entre deux images : 0 travail quand aucune fenêtre animée n'est ouverte.</li>
-                <li><strong>Fond d'écran</strong> : une image convertie en caractères ASCII en comparant la forme de chaque caractère à la zone d'image qu'il remplace.</li>
-                <li><strong>Frise du parcours</strong> générée depuis un fichier JSON : échelle de temps constante, placement automatique des textes, activités en parallèle.</li>
-                <li>Statut modifiable depuis GitHub sans toucher au code, formulaire de contact sans bibliothèque, aperçu du CV généré au déploiement.</li>
+                <li><strong>Des règles écrites</strong> : un document d'architecture fixe les technologies, le rôle de chaque fichier et les conventions de nommage.</li>
+                <li><strong>Des étapes courtes</strong> : une fonctionnalité à la fois, et une maquette validée avant de coder la refonte.</li>
+                <li><strong>Un contrôle avant chaque publication</strong> : je regarde le résultat, je demande des corrections, et rien ne part en ligne sans mon accord.</li>
+                <li><strong>Des traces</strong> : versions, changelog et journal des décisions, publics sur GitHub. On sait ce qui a changé, pourquoi, et on peut revenir en arrière.</li>
               </ul>
-              <h3>Méthode</h3>
-              <p>Maquette validée avant de coder, travail par sprints sur une branche dédiée, journal de développement et changelog tenus à chaque étape.</p>
+              <h3>Mes décisions</h3>
+              <ul>
+                <li><strong>Un système d'exploitation</strong> plutôt qu'un tableau de bord : il représente mieux un développeur, et la première maquette ressemblait trop à mon projet TVA Dashboard.</li>
+                <li><strong>Le violet</strong> : une couleur que j'aime et que je veux mettre davantage en avant dans mes projets.</li>
+                <li><strong>Une branche Git à part</strong> pour la refonte, afin de garder en ligne un site complet pendant ma recherche d'alternance.</li>
+                <li><strong>La finesse du fond d'écran</strong> : le mot « Arcadia » doit se lire, mais les caractères doivent rester visibles. J'ai donc refusé un rendu plus fin.</li>
+              </ul>
+              <h3>Architecture du code</h3>
+              <p>GitHub Pages ne sert que des fichiers statiques : il n'y a donc ni serveur, ni base de données. Le JavaScript est découpé en huit fichiers, un par responsabilité, qui partagent un seul objet global, <code>FV</code>.</p>
+              <dl class="files">
+                <dt>index.html</dt>
+                <dd>Une seule page, avec le texte de toutes les fenêtres.</dd>
+                <dt>data/*.json</dt>
+                <dd>Le statut et la frise du parcours, modifiables sans toucher au code.</dd>
+                <dt>core.js</dt>
+                <dd>Les outils communs, le profil, la version et la police pixel art.</dd>
+                <dt>icons.js</dt>
+                <dd>Les icônes de 16 × 16 pixels, dessinées en code.</dd>
+                <dt>wallpaper.js</dt>
+                <dd>Le fond d'écran, converti d'une image en caractères ASCII.</dd>
+                <dt>windows.js</dt>
+                <dd>Les fenêtres, la barre des tâches, le menu et le terminal.</dd>
+                <dt>scenes.js</dt>
+                <dd>Le moteur des animations et une scène par projet.</dd>
+                <dt>parcours.js</dt>
+                <dd>La frise en SVG, construite depuis le JSON.</dd>
+                <dt>contact.js</dt>
+                <dd>La validation et l'envoi du formulaire.</dd>
+                <dt>boot.js</dt>
+                <dd>Le démarrage : il lance les autres modules, donc il est chargé en dernier.</dd>
+              </dl>
+              <h3>Un site prévu pour évoluer</h3>
+              <ul>
+                <li><strong>Changer mon statut ou ma frise</strong> : un fichier JSON à modifier, aucun code.</li>
+                <li><strong>Ajouter un projet</strong> : une section dans le HTML, une icône et une ligne dans la liste du menu. La fenêtre, sa barre de titre et son adresse sont créées toutes seules.</li>
+                <li><strong>Remplacer le CV</strong> : un seul fichier. L'aperçu est refait à la mise en ligne.</li>
+              </ul>
+              <h3>Ce qui se passe quand on ouvre un projet</h3>
+              <ol class="steps">
+                <li>Un seul écouteur de clics, sur toute la page, repère l'attribut <code>data-open="dap"</code> de l'icône.</li>
+                <li><code>open('dap')</code> affiche la section <code>#w-dap</code>, déjà présente dans le HTML, puis la place à l'écran.</li>
+                <li>La fenêtre passe au premier plan, reçoit le focus clavier et s'ajoute à la barre des tâches.</li>
+                <li>L'adresse devient <code>/#dap</code> sans recharger la page : on peut partager ce lien.</li>
+                <li>Le moteur d'animation est prévenu et réveille la scène du projet.</li>
+              </ol>
+              <h3>Choix techniques</h3>
+              <ul>
+                <li><strong>Pas de framework</strong> : une page statique n'en a pas besoin. Les fichiers sont publiés tels quels, sans compilation.</li>
+                <li><strong>Le contenu dans le HTML</strong>, pas dans le JavaScript : les moteurs de recherche le lisent, et le site reste lisible sans JavaScript.</li>
+                <li><strong>Une seule boucle d'animation</strong> pour tout le site. Elle ne dessine que les scènes visibles, dort entre deux images et s'arrête quand rien ne bouge.</li>
+                <li><strong>Un fond d'écran par comparaison de formes</strong> : chaque zone de l'image est comparée aux 95 caractères ASCII, en six points, pour garder le plus ressemblant (méthode d'Alex Harri).</li>
+                <li><strong>Utilisable au clavier</strong> : Échap ferme la fenêtre du dessus, et le focus revient sur l'icône d'origine.</li>
+              </ul>
+              <h3>Problèmes rencontrés</h3>
+              <ul>
+                <li><strong>Fond d'écran illisible.</strong> La première version traitait un caractère comme un pixel. Il a fallu comparer les formes, puis adapter la taille des caractères à l'écran.</li>
+                <li><strong>Animation de fermeture invisible.</strong> La fenêtre suivante passait devant avant la fin. Celle qui se ferme reste maintenant au premier plan, sans bloquer les clics.</li>
+                <li><strong>Bouton de fermeture sans effet.</strong> Une variable locale portait le même nom que la fonction <code>close</code> et la masquait.</li>
+              </ul>
+              <h3>Mise en ligne</h3>
+              <p>À chaque envoi sur la branche principale, GitHub Actions vérifie le style du code (ESLint, Stylelint), crée l'aperçu du CV et publie le site.</p>
+              <h3>Limites assumées</h3>
+              <p>Il n'y a pas de tests automatiques : les vérifications se font dans le navigateur, sur ordinateur et en taille mobile. Le formulaire de contact dépend d'un service extérieur, Formspree, puisque le site n'a pas de serveur.</p>
             </div>
             <dl class="meta">
               <dt>Stack</dt>
               <dd><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">GitHub Actions</span></div></dd>
+              <dt>Taille</dt>
+              <dd>Environ 3 400 lignes de JavaScript et 2 500 de CSS</dd>
               <dt>Version</dt>
               <dd data-version="signature">2026</dd>
               <dt>Code</dt>
