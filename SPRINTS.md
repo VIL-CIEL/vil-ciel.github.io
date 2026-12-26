@@ -42,7 +42,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - 2026-12-26 : v2.4.1, CV 2027 en ligne à la place de la version 2026, sans numéro de
   téléphone, même nom de fichier. Texte sur l'IA de l'API de devis aligné avec le CV.
 - 2026-12-26 : v2.4.0, fond d'écran plus fin. La police fixe de 8 px ne laissait que
-  210 colonnes environ au bloc de logos sur un écran de 1280 px, d'où un « Arcadia » illisible.
+  210 colonnes environ au bloc de logos sur un écran de 1280 px, d'où des logos illisibles.
   La police est maintenant calculée pour viser 380 colonnes, entre 4 px réels et 8 px.
   Renforcement du contraste retiré : il amincissait les traits. Essai à
   500 colonnes écarté par choix : trop fin, l'ASCII ne se voyait plus. Vérifié dans

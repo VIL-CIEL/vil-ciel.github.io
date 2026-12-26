@@ -211,7 +211,7 @@
   const SECTIONS = [
     ['Qui je suis', ['profil', 'parcours', 'cv', 'contact']],
     ['Projets', ['projets', 'dap', 'ihm', 'devis', 'tva', 'rsmp', 'unity', 'pygame', 'recherche', 'folio']],
-    ['Bénévolat', ['arcadia']],
+    ['Bénévolat', ['serveur']],
     ['Système', ['lisezmoi', 'terminal']],
   ];
 
@@ -260,9 +260,9 @@
     term.addEventListener('click', () => {
       if (!window.getSelection()?.toString()) input.focus();
     });
-    const apps = ['projets', 'dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio', 'arcadia', 'profil', 'parcours', 'cv', 'contact', 'lisezmoi'];
+    const apps = ['projets', 'dap', 'ihm', 'tva', 'devis', 'rsmp', 'unity', 'pygame', 'recherche', 'folio', 'serveur', 'profil', 'parcours', 'cv', 'contact', 'lisezmoi'];
     // noms acceptés en plus des identifiants : open undercore, open taleunder…
-    const ALIAS = { readme: 'lisezmoi', 'readme.md': 'lisezmoi', undercore: 'unity', taleunder: 'pygame', stage: 'ihm', api: 'devis', radio: 'rsmp', portfolio: 'folio', benevolat: 'arcadia', minecraft: 'arcadia' };
+    const ALIAS = { readme: 'lisezmoi', 'readme.md': 'lisezmoi', undercore: 'unity', taleunder: 'pygame', stage: 'ihm', api: 'devis', radio: 'rsmp', portfolio: 'folio', benevolat: 'serveur', minecraft: 'serveur' };
     const PROJECTS = [
       ['dap', 'plugins Raspberry Pi pour PyMoDAQ (projet de fin de BTS)'],
       ['ihm', 'stage au CETHIL : application de pilotage d\'un banc d\'essai'],

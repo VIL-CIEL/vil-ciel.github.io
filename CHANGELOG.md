@@ -21,6 +21,7 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
   (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
 
 ### Corrigé
+- Serveur communautaire : identifiant neutre (`/#serveur`).
 - Lieu des PyMoDAQ Days : Orsay, et non Paris.
 - `README.md` : la partie en anglais est la traduction du texte français, sans rien de plus
   (commande `en` du terminal comprise).
@@ -46,7 +47,7 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 ### Modifié
 - Fond d'écran : le bloc de logos vise 380 caractères de large même quand l'écran
   est petit (la taille des caractères s'adapte, avec un minimum de 4 pixels). Les logos,
-  dont le mot « Arcadia », se lisent sur ordinateur portable comme sur grand écran.
+  se lisent sur ordinateur portable comme sur grand écran.
 - Bloc de logos élargi jusqu'à 96 % de l'écran.
 
 ## [2.3.0] - 2026-12-26
