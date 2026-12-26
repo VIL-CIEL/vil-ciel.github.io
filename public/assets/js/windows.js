@@ -327,8 +327,9 @@
       en: () =>
         [
           'Fabien Villedieu — software developer, Lyon (France).',
-          'BTS CIEL graduate (IT & networks, 2026), looking for a work-study',
-          'position (alternance) starting September 2027.',
+          'BTS CIEL graduate (IT & networks, 2026), looking for a 3-year',
+          'apprenticeship (alternance) starting September 2027, every other week,',
+          'alongside the engineering programme at CPE Lyon.',
           'Highlights: PyMoDAQ plugins for low-cost boards (presented in English',
           'at PyMoDAQ Days 2026), lab internship at CETHIL, a TypeScript REST API,',
           'a Firefox extension. Type "projets" or open LISEZ-MOI for more.',

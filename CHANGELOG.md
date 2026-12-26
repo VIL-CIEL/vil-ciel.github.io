@@ -5,6 +5,12 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.5.0] - 2026-12-26
+
+### Modifié
+- Recherche précisée : contrat d'apprentissage de 3 ans dès septembre 2027, avec CPE Lyon
+  (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
+
 ## [2.4.2] - 2026-12-26
 
 ### Corrigé

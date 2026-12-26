@@ -10,7 +10,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.4.2** (`main`, `public/version.json`), publiée le
+- Version en ligne : **v2.5.0** (`main`, `public/version.json`), publiée le
   2026-12-26. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
@@ -32,6 +32,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.5.0, école choisie pour 2027 : CPE Lyon (IRC), 3 ans, une semaine sur
+  deux. « À préciser » disparaît partout.
 - 2026-12-26 : v2.4.2, origine de l'API de devis corrigée : initiative personnelle après un
   entretien d'alternance, pas un livrable demandé.
 - 2026-12-26 : v2.4.1, CV 2027 en ligne à la place de la version 2026, sans numéro de

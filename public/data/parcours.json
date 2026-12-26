@@ -73,7 +73,7 @@
       "sous_titre": "Études suspendues",
       "debut": "2026-09",
       "fin": "2026-11",
-      "description": "Trois premiers mois du cursus informatique et réseaux de communication, en tant que stagiaire de la formation professionnelle. Suspension depuis le 1er décembre 2026."
+      "description": "Trois premiers mois du cursus informatique et réseaux de communication, en tant que stagiaire de la formation professionnelle. Suspension depuis le 1er décembre 2026, reprise prévue en septembre 2027 avec un contrat d'apprentissage."
     },
     {
       "id": "pma",
@@ -148,6 +148,7 @@
       "titre": "Alternance",
       "debut": "2027-09",
       "lignes": [
+        "Contrat : {contrat}",
         "École : {ecole}",
         "Rythme : {rythme}"
       ],

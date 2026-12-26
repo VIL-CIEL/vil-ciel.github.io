@@ -96,12 +96,12 @@ window.FV = window.FV || {};
   // quand il est disponible (le fichier est modifiable depuis GitHub).
   FV.profile = {
     statut: 'Alternance 2027',
-    contrat: 'Alternance',
-    debut: 'Rentrée 2027',
+    contrat: 'Apprentissage, 3 ans',
+    debut: 'Septembre 2027',
     domaine: 'Développement logiciel',
     zone: 'Lyon & alentours',
-    rythme: 'À préciser',
-    ecole: 'À préciser',
+    rythme: 'Une semaine sur deux',
+    ecole: 'CPE Lyon, ingénieur IRC',
     diplome: 'BTS CIEL (2026)',
     maj: '',
   };
