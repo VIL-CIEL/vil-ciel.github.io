@@ -47,8 +47,13 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils
-          pdftoppm -png -r 110 -f 1 -l 1 -singlefile \
+          pdftoppm -png -r 200 -f 1 -l 1 -singlefile \
             public/assets/pdf/CV_VILLEDIEU_FABIEN.pdf public/assets/img/cv-apercu
+      # Le navigateur peut garder l'ancien CV ou l'ancien style après une mise en ligne :
+      # une adresse différente à chaque version l'oblige à les recharger.
+      - name: Version asset URLs
+        run: |
+          sed -i -E "s#(href|src)=\"(assets/([^\"?]+\.(css|js|pdf)|img/cv-apercu\.png))\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g" public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           # Seul le dossier public/ est publié.

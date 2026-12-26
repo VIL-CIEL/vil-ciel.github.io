@@ -5,6 +5,13 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.5.1] - 2026-12-26
+
+### Corrigé
+- CV : après une mise en ligne, un navigateur pouvait garder l'ancien aperçu. L'adresse du CV,
+  de son aperçu, du style et des scripts change maintenant à chaque version.
+- Aperçu du CV : plus de rayures grises sur la page blanche, image plus nette.
+
 ## [2.5.0] - 2026-12-26
 
 ### Ajouté

@@ -10,7 +10,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.5.0** (`main`, `public/version.json`), publiée le
+- Version en ligne : **v2.5.1** (`main`, `public/version.json`), publiée le
   2026-12-26. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
@@ -32,6 +32,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.5.1, l'aperçu du CV restait sur l'ancienne version dans le navigateur après
+  la mise en ligne. Adresses versionnées au déploiement, rayures retirées sur le CV.
 - 2026-12-26 : v2.5.0, école choisie pour 2027 : CPE Lyon (IRC), 3 ans, une semaine sur
   deux. « À préciser » disparaît partout. Retour d'un premier visiteur : la présentation
   était cachée sous « Système » et les projets ne se comprenaient pas d'un coup d'œil. D'où

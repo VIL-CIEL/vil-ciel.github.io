@@ -204,6 +204,10 @@ L'aperçu (première page en PNG) n'est pas versionné : le workflow de déploie
 génère avec `pdftoppm` à partir de `assets/pdf/CV_VILLEDIEU_FABIEN.pdf`. Remplacer le
 PDF suffit. L'étape est non bloquante ; sans aperçu, la fenêtre CV affiche un repli.
 
+Le même workflow ajoute `?v=<commit>` aux adresses du CV, de son aperçu, du style et des
+scripts dans la page publiée. Sans cela, le navigateur pouvait garder les anciens fichiers.
+Le HTML du dépôt reste sans numéro.
+
 ## Méthode de travail
 
 Développement par **sprints** (1 sprint = 1 fonctionnalité), suivis dans `SPRINTS.md`.
