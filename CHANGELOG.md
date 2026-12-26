@@ -5,6 +5,13 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.4.1] - 2026-12-26
+
+### Modifié
+- CV remplacé par la version 2027 (recherche d'alternance pour la rentrée 2027).
+- API de devis et Profil : rôle de l'IA précisé (une base de départ, puis de l'aide en
+  cas de blocage).
+
 ## [2.4.0] - 2026-12-26
 
 ### Modifié
