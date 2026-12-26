@@ -5,6 +5,13 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.9.6] - 2026-12-26
+
+### Modifié
+- Numéro de version seulement. La règle est un commit = une version, mais les 19 commits
+  publiés sous 2.5.0 et 2.5.1 partageaient deux numéros. Comptés un par un, ils mènent à
+  2.9.5 : la numérotation reprend donc à 2.9.6. Les versions 2.5.2 à 2.9.5 n'existent pas.
+
 ## [2.5.1] - 2026-12-26
 
 ### Corrigé

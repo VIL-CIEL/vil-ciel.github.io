@@ -10,8 +10,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.5.1** (`main`, `public/version.json`), publiée le
-  2026-12-26. Un commit publié sur `main` = une version taguée
+- Version en ligne : **v2.9.6** (`main`, `public/version.json`), publiée le
+  2026-12-26. Un commit = une version précise, taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
   d'exploitation fictif, chaque projet est un programme avec une animation pixel art
@@ -32,6 +32,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.9.6, numérotation remise en ordre. Les 19 commits publiés sous les numéros
+  2.5.0 et 2.5.1 auraient dû avoir chacun le leur, ce qui menait à 2.9.5.
 - 2026-12-26 : v2.5.1, l'aperçu du CV restait sur l'ancienne version dans le navigateur après
   la mise en ligne. Adresses versionnées au déploiement. Les fenêtres
   ouvertes suivent la taille du navigateur. Lignes d'écran gardées sur le CV (essai sans).
