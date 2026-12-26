@@ -3,7 +3,7 @@
 Portfolio web personnel de Fabien Villedieu (développeur logiciel, BTS CIEL).
 Site **statique** déployé via **GitHub Pages**.
 
-> Version en ligne : **v2.4.1**, l'interface « OS personnel », nommée HEKA. Avancement dans
+> Version en ligne : **v2.4.2**, l'interface « OS personnel », nommée HEKA. Avancement dans
 > [SPRINTS.md](SPRINTS.md).
 
 ## Aperçu

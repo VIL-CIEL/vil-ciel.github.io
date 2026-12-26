@@ -5,6 +5,12 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.4.2] - 2026-12-26
+
+### Corrigé
+- API de devis : projet réalisé de ma propre initiative après un entretien, et non à la
+  demande de l'entreprise (fenêtre du projet, parcours, résumé en anglais, CV).
+
 ## [2.4.1] - 2026-12-26
 
 ### Modifié

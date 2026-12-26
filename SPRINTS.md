@@ -10,7 +10,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.4.1** (`main`, `public/version.json`), publiée le
+- Version en ligne : **v2.4.2** (`main`, `public/version.json`), publiée le
   2026-12-26. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
@@ -32,6 +32,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.4.2, origine de l'API de devis corrigée : initiative personnelle après un
+  entretien d'alternance, pas un livrable demandé.
 - 2026-12-26 : v2.4.1, CV 2027 en ligne à la place de la version 2026, sans numéro de
   téléphone, même nom de fichier. Texte sur l'IA de l'API de devis aligné avec le CV.
 - 2026-12-26 : v2.4.0, fond d'écran plus fin. La police fixe de 8 px ne laissait que
@@ -176,7 +178,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   de ce fichier. Échelle automatique qui élargit les mois chargés ; étiquettes placées
   par étages sans chevauchement (contrôle automatique : aucun chevauchement).
 - 2026-11-19 : ajout du projet `devis-api` (API REST de devis en TypeScript, Express 5,
-  PostgreSQL), livrable technique d'une candidature d'alternance réalisé en 4-5 jours
+  PostgreSQL), initiative personnelle après un entretien d'alternance, réalisée en 4-5 jours
   sur une stack nouvelle. Décisions : l'entreprise n'est pas nommée ; une section
   « Apprendre vite » explique l'usage de l'IA comme professeur, dans l'esprit d'un TP
   (troisième exception validée à la règle des mentions IA). Fenêtre complète (contexte,
