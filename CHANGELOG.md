@@ -20,6 +20,9 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 - Recherche précisée : contrat d'apprentissage de 3 ans dès septembre 2027, avec CPE Lyon
   (cycle ingénieur IRC), une semaine sur deux (Profil, frise, version texte, anglais, CV).
 
+### Corrigé
+- Lieu des PyMoDAQ Days : Orsay, et non Paris.
+
 ## [2.4.2] - 2026-12-26
 
 ### Corrigé
