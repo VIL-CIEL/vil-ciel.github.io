@@ -17,6 +17,38 @@
   const visibleWindows = () =>
     $$('.win.is-open:not(.is-min):not(.is-glitch-out)').sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
 
+  /* ---------- images des projets : agrandies au clic ---------- */
+  function buildZoom() {
+    const images = $$('.gallery img');
+    if (!images.length || !window.HTMLDialogElement) return;
+    const dialog = el('dialog', 'zoom');
+    const figure = el('figure', 'zoom__figure');
+    const picture = el('img', 'zoom__img');
+    const caption = el('figcaption', 'zoom__caption');
+    const button = el('button', 'zoom__close', 'X');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Fermer l\'image');
+    figure.append(picture, caption);
+    dialog.append(button, figure);
+    dialog.addEventListener('click', () => dialog.close());
+    document.body.append(dialog);
+
+    images.forEach((img) => {
+      const trigger = el('button', 'gallery__zoom');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label', 'Agrandir l\'image : ' + img.alt);
+      img.replaceWith(trigger);
+      trigger.append(img);
+      trigger.addEventListener('click', () => {
+        picture.src = img.src;
+        picture.alt = img.alt;
+        caption.textContent = trigger.parentElement.querySelector('figcaption')?.textContent || img.alt;
+        dialog.setAttribute('aria-label', img.alt);
+        dialog.showModal();
+      });
+    });
+  }
+
   /* ---------- construction : barre de titre + barre d'état ---------- */
   function build(win) {
     const app = win.dataset.app;
@@ -383,6 +415,7 @@
     init() {
       $$('.win').forEach(build);
       buildStart();
+      buildZoom();
       buildTerminal();
       document.addEventListener('click', (e) => {
         const trigger = e.target.closest('[data-open]');
@@ -394,6 +427,8 @@
       window.addEventListener(
         'keydown',
         (e) => {
+          // image agrandie : le navigateur ferme lui-même la boîte de dialogue
+          if ($('.zoom[open]')) return;
           if (e.key !== 'Escape' || document.documentElement.classList.contains('is-booting')) return;
           if (closeStart()) return;
           const top = visibleWindows()[0];

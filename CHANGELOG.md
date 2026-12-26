@@ -8,6 +8,8 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 ## [2.5.0] - 2026-12-26
 
 ### Ajouté
+- Images des projets : agrandies en entier au clic, et affichées à la même taille, deux par
+  ligne (une sur mobile).
 - Fenêtre « Projets » : une carte par projet (image, une phrase, cadre, technologies).
 - Profil : emploi actuel détaillé, langues, mobilité, bénévolat et loisirs.
 - Compétences dans l'accueil et le Profil, courte description sous chaque icône.
