@@ -168,6 +168,26 @@
     cascade++;
   }
 
+  // le navigateur a changé de taille : une fenêtre ouverte doit rester dans l'écran
+  function refit(win) {
+    if (!isOpen(win) || win.classList.contains('is-min')) return;
+    if (FV.isMobile()) {
+      // plein écran géré par le CSS, qu'une position en ligne contredirait
+      win.style.left = '';
+      win.style.top = '';
+      return;
+    }
+    if (!win.style.left) {
+      place(win);
+      return;
+    }
+    const desk = $('#desk');
+    const maxLeft = Math.max(16, desk.clientWidth - win.offsetWidth - 16);
+    const maxTop = Math.max(14, desk.clientHeight - win.offsetHeight - 14);
+    win.style.left = Math.min(parseFloat(win.style.left), maxLeft) + 'px';
+    win.style.top = Math.min(parseFloat(win.style.top), maxTop) + 'px';
+  }
+
   function close(win) {
     if (!isOpen(win) || closing.has(win)) return;
     const done = () => {
@@ -212,6 +232,7 @@
   function restore(win) {
     win.classList.remove('is-min');
     taskOf(win)?.classList.remove('is-min');
+    refit(win);
     focus(win);
     FV.onWindowChange?.();
   }
@@ -427,6 +448,7 @@
         },
         true
       );
+      window.addEventListener('resize', () => $$('.win.is-open').forEach(refit));
       // bouton précédent / lien collé dans la barre d'adresse
       window.addEventListener('hashchange', () => {
         const app = window.location.hash.slice(1);

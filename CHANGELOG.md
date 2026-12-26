@@ -10,7 +10,8 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 ### Corrigé
 - CV : après une mise en ligne, un navigateur pouvait garder l'ancien aperçu. L'adresse du CV,
   de son aperçu, du style et des scripts change maintenant à chaque version.
-- Aperçu du CV : plus de rayures grises sur la page blanche, image plus nette.
+- Aperçu du CV : image plus nette.
+- Fenêtres : une fenêtre ouverte reste dans l'écran quand le navigateur change de taille.
 
 ## [2.5.0] - 2026-12-26
 

@@ -33,7 +33,8 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 ## Journal
 
 - 2026-12-26 : v2.5.1, l'aperçu du CV restait sur l'ancienne version dans le navigateur après
-  la mise en ligne. Adresses versionnées au déploiement, rayures retirées sur le CV.
+  la mise en ligne. Adresses versionnées au déploiement. Les fenêtres
+  ouvertes suivent la taille du navigateur. Lignes d'écran gardées sur le CV (essai sans).
 - 2026-12-26 : v2.5.0, école choisie pour 2027 : CPE Lyon (IRC), 3 ans, une semaine sur
   deux. « À préciser » disparaît partout. Retour d'un premier visiteur : la présentation
   était cachée sous « Système » et les projets ne se comprenaient pas d'un coup d'œil. D'où
