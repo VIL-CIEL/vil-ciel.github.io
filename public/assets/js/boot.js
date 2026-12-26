@@ -36,7 +36,7 @@
 
     const count = (section) => FV.windows.sections.find(([title]) => title === section)[1].length;
     const LINES = [
-      ['HEKA-BIOS v2.2 · Fabien Villedieu', ''],
+      [['HEKA-BIOS', FV.version.number, '· Fabien Villedieu'].filter(Boolean).join(' '), ''],
       [`MÉMOIRE ...... ${count('Projets')} programmes, ${count('Bénévolat')} bénévolat`, 'OK'],
       ['RÉSEAU ....... github.com/VIL-CIEL', 'OK'],
       ['PROFIL ....... ' + FV.profile.diplome, 'OK'],
@@ -88,8 +88,9 @@
   }
 
   async function init() {
-    await FV.loadProfile();
+    await Promise.all([FV.loadProfile(), FV.loadVersion()]);
     FV.renderProfile();
+    FV.renderVersion();
     FV.$$('canvas[data-icon]').forEach(FV.drawIcon);
     FV.drawWallpaper(true);
     FV.windows.init();

@@ -359,6 +359,7 @@ canvas.px {
 .boot__log {
   min-height: 220px;
   overflow: hidden;
+  font-size: min(22px, 5vw); /* la ligne la plus longue (44 caractères) tient sur mobile */
   white-space: pre;
 }
 
@@ -405,6 +406,10 @@ canvas.px {
   color: var(--dim);
   font-size: 22px;
   letter-spacing: 0.2em;
+}
+
+.boot__name .boot__version {
+  color: var(--violet);
 }
 
 .boot__skip {

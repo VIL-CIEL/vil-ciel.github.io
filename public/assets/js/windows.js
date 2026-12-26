@@ -286,6 +286,8 @@
           'whoami        qui je suis',
           'status        ce que je cherche',
           'neofetch      fiche système',
+          'date          aujourd\'hui, aussi en Compte long maya',
+          'about         HEKA : le nom et la version',
           'en            summary in English',
           'clear         efface l\'écran',
         ].join('\n'),
@@ -299,13 +301,28 @@
         [
           '    /\\      fabien@heka',
           '   /  \\     -----------',
-          '  /HEKA\\    OS       : HEKA 2.2 (HTML · CSS · JS)',
-          '  \\    /    Hôte     : GitHub Pages',
-          '   \\  /     Shell    : heka-sh',
-          `    \\/      Diplôme  : ${FV.profile.diplome}`,
+          '  /HEKA\\    OS       : HEKA (HTML · CSS · JS)',
+          `  \\    /    Version  : ${FV.version.signature || 'inconnue'}`,
+          '   \\  /     Hôte     : GitHub Pages',
+          '    \\/      Shell    : heka-sh',
+          `            Diplôme  : ${FV.profile.diplome}`,
           '            Langages : Python · C# · TypeScript · JS · Lua',
           `            Statut   : ${FV.profile.statut}`,
           `            Zone     : ${FV.profile.zone}`,
+        ].join('\n'),
+      date: () => {
+        const today = FV.today();
+        const full = new Date(today + 'T12:00:00Z').toLocaleDateString('fr-FR', { dateStyle: 'full', timeZone: 'UTC' });
+        return `${full}\nCompte long : ${FV.longCount(today)}`;
+      },
+      about: () =>
+        [
+          'HEKA, le système de ce portfolio.',
+          '',
+          'Le nom : Heka est le dieu égyptien de la magie, la force qui rendait réelles les paroles du créateur. Le code fait pareil : on écrit, ça existe.',
+          '',
+          `La version : ${FV.version.signature || 'inconnue'}`,
+          'D\'abord la date de mise à jour en Compte long maya, qui compte les jours depuis le 11 août 3114 av. J.-C., puis le numéro de version.',
         ].join('\n'),
       en: () =>
         [

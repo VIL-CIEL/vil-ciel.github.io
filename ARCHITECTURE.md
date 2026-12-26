@@ -46,14 +46,14 @@ public/                          # Racine web (seul dossier publié)
 ├── index.html                   # Le plan et toutes les fenêtres
 ├── 404.html                     # Page d'erreur (chemins absolus)
 ├── robots.txt, sitemap.xml      # Référencement
-├── version.json                 # Version publiée
+├── version.json                 # Version publiée (numéro et date, lus par core.js)
 ├── .nojekyll
 ├── data/profile.json            # Statut affiché (modifiable depuis GitHub)
 ├── data/parcours.json           # Frise du parcours : périodes, événements, futur
 └── assets/
     ├── css/os.css               # Styles de l'interface
     ├── js/
-    │   ├── core.js              # Espace de noms FV, utilitaires, pixel art, profil
+    │   ├── core.js              # Espace de noms FV, utilitaires, pixel art, profil, version
     │   ├── icons.js             # Icônes 16×16 dessinées en code
     │   ├── wallpaper.js         # Fond d'écran ASCII (statique)
     │   ├── windows.js           # Fenêtres, barre des tâches, menu, notifications, terminal

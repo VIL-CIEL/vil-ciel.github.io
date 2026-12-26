@@ -1,5 +1,5 @@
 /* =====================================================================
-   Noyau partagé : espace de noms FV, utilitaires DOM, pixel art, profil.
+   Noyau partagé : espace de noms FV, utilitaires DOM, pixel art, profil, version.
    Scripts classiques (defer) pour fonctionner aussi en file://.
    ===================================================================== */
 'use strict';
@@ -127,6 +127,52 @@ window.FV = window.FV || {};
   FV.renderProfile = () => {
     FV.$$('[data-profile]').forEach((node) => {
       const value = FV.profile[node.dataset.profile];
+      if (value) node.textContent = value;
+    });
+  };
+
+  /* ---------- version ---------- */
+  // Compte long maya : jours écoulés depuis le 11 août 3114 av. J.-C. (corrélation GMT),
+  // écrits en baktun.katun.tun.uinal.kin.
+  const MAYA_EPOCH = 584283; // jour julien de 0.0.0.0.0
+  const UNIX_EPOCH = 2440588; // jour julien du 1er janvier 1970
+
+  // iso : AAAA-MM-JJ
+  FV.longCount = (iso) => {
+    let days = Date.parse(iso + 'T00:00:00Z') / 86400000 + UNIX_EPOCH - MAYA_EPOCH;
+    if (!Number.isInteger(days)) return '';
+    return [144000, 7200, 360, 20, 1]
+      .map((unit) => {
+        const count = Math.floor(days / unit);
+        days -= count * unit;
+        return count;
+      })
+      .join('.');
+  };
+
+  // date du jour à Paris, comme l'horloge de la barre des tâches
+  FV.today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+
+  // Reste vide si version.json est illisible : la signature n'est alors pas affichée.
+  FV.version = { number: '', signature: '' };
+
+  FV.loadVersion = async () => {
+    try {
+      const res = await fetch('version.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const { version, lastUpdate } = await res.json();
+      const longCount = FV.longCount(lastUpdate);
+      if (!/^\d+\.\d+\.\d+$/.test(version) || !longCount) return;
+      FV.version = { number: 'v' + version, signature: `${longCount} · v${version}` };
+    } catch {
+      /* hors serveur (file://) ou fichier invalide */
+    }
+  };
+
+  // Remplit les éléments [data-version="signature"].
+  FV.renderVersion = () => {
+    FV.$$('[data-version]').forEach((node) => {
+      const value = FV.version[node.dataset.version];
       if (value) node.textContent = value;
     });
   };

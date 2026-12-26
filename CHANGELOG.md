@@ -5,6 +5,17 @@ Toutes les modifications notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) (`MAJEUR.MINEUR.CORRECTIF`).
 
+## [2.3.0] - 2026-12-26
+
+### Ajouté
+- Version signée « Compte long · numéro » (date de mise à jour en Compte long maya),
+  calculée depuis `version.json` : démarrage, menu, terminal, `neofetch`, fenêtre du
+  portfolio.
+- Terminal : commandes `date` et `about`.
+
+### Corrigé
+- Démarrage sur mobile : la ligne « MÉMOIRE » dépassait de l'écran.
+
 ## [2.2.0] - 2026-12-26
 
 ### Modifié

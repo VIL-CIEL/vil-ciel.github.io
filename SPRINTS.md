@@ -10,7 +10,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## État actuel
 
-- Version en ligne : **v2.2.0** (`main`, `public/version.json`), publiée le
+- Version en ligne : **v2.3.0** (`main`, `public/version.json`), publiée le
   2026-12-26. Un commit publié sur `main` = une version taguée
   `vMAJEUR.MINEUR.CORRECTIF`. Le travail reprend directement sur `main`.
 - ✅ **Refonte v2 « OS personnel »** terminée et fusionnée : le portfolio est un système
@@ -20,14 +20,11 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - Fond d'écran : la bannière source (`assets/img/fond-banniere.webp`, 3168×792)
   convertie en ASCII.
 - Le statut affiché vient de `public/data/profile.json`.
-- 🚧 **Nom du système : HEKA** (le nom du portfolio, pas un nom public). H-1 fait, reste
-  H-2, bloc « HEKA » plus bas.
+- ✅ **Nom du système : HEKA** (le nom du portfolio, pas un nom public), bloc « HEKA »
+  plus bas.
 
 ## Prochaines étapes
 
-- [ ] **Sprint H-2 : version en Compte long maya** (v2.3.0).
-- [ ] Nouveau projet : site web réalisé en entreprise. Texte et captures à faire valider
-      par l'entreprise avant toute publication.
 - [ ] Photo de groupe des PyMoDAQ Days, quand elle sera mise en ligne.
 - [ ] Plus tard : renommage du compte GitHub `VIL-CIEL` (nom à trouver), avec une
       organisation à l'ancien nom qui redirige vers la nouvelle adresse. Le site reste sur
@@ -35,6 +32,10 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## Journal
 
+- 2026-12-26 : v2.3.0, sprint H-2. Signature « Compte long · version » lue dans
+  `version.json`, donc plus aucun numéro de version écrit à la main dans la page. Calcul
+  contrôlé sur des dates connues. Commandes `date` et `about`. Vérifié dans Chrome, sur
+  ordinateur et en taille mobile, lint propre.
 - 2026-12-26 : v2.2.0, sprint H-1. Le système s'appelle HEKA dans toute l'interface, « plan »
   remplace « bureau », favicon en H, image de partage reprise. Les rubriques du menu sont
   sorties de `buildStart` pour que le démarrage compte lui-même ses programmes. Vérifié dans
@@ -247,7 +248,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ---
 
-## 🚧 HEKA : nom du système (v2.2.0 et v2.3.0)
+## ✅ HEKA : nom du système (v2.2.0 et v2.3.0)
 
 HEKA : dieu égyptien de la magie, la force par laquelle les paroles du créateur
 devenaient réelles, autrement dit ce que fait le code.
@@ -261,12 +262,12 @@ devenaient réelles, autrement dit ce que fait le code.
       fenêtre du portfolio, démarrage), puis dans les commentaires et la documentation.
 - [x] Nombre de programmes du démarrage calculé à partir du menu (8 affichés, 9 réels).
 
-### ⬜ Sprint H-2 : version en Compte long maya (v2.3.0)
-- [ ] `FV.longCount(date)` dans `core.js` : jour julien − 584 283 (corrélation GMT),
+### ✅ Sprint H-2 : version en Compte long maya (v2.3.0)
+- [x] `FV.longCount(date)` dans `core.js` : jour julien − 584 283 (corrélation GMT),
       contrôlé sur des dates connues (21/12/2012 = 13.0.0.0.0).
-- [ ] Signature « Compte long · version » calculée depuis `version.json`, affichée au
+- [x] Signature « Compte long · version » calculée depuis `version.json`, affichée au
       démarrage, dans le menu, l'accueil du terminal et `neofetch`.
-- [ ] Terminal : commande `date`, et `about` pour une courte explication du nom et de la
+- [x] Terminal : commande `date`, et `about` pour une courte explication du nom et de la
       version.
 
 ---
