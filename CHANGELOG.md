@@ -24,7 +24,9 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/) 
 - Lieu des PyMoDAQ Days : Orsay, et non Paris.
 - `README.md` : la partie en anglais est la traduction du texte français, sans rien de plus
   (commande `en` du terminal comprise).
-- Plugins DAP : intégrés au dépôt officiel de PyMoDAQ, pas encore dans la version PyPI.
+- Projets PyMoDAQ : titres et descriptions qui distinguent les plugins Raspberry Pi (BTS) de
+  l'application du banc d'essai (stage).
+- Plugin Raspberry Pi : intégré au dépôt officiel de PyMoDAQ, pas encore dans la version PyPI.
 
 ## [2.4.2] - 2026-12-26
 

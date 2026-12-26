@@ -48,7 +48,7 @@
       "debut": "2025-05-19",
       "fin": "2025-07-11",
       "programme": "ihm",
-      "description": "Interface d'acquisition PyMoDAQ pour un banc thermique et plugin Cellkraft."
+      "description": "Application de pilotage d'un banc d'essai, avec PyMoDAQ, et plugin Cellkraft."
     },
     {
       "id": "bts2",
@@ -65,7 +65,7 @@
       "debut": "2026-02",
       "fin": "2026-06-20",
       "programme": "dap",
-      "description": "Plugins PyMoDAQ pour cartes low-cost, en équipe de 4, avec le CETHIL."
+      "description": "Plugins Raspberry Pi pour PyMoDAQ, en équipe de 4, avec le CETHIL."
     },
     {
       "id": "cpe",

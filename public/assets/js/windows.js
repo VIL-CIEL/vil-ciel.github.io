@@ -264,8 +264,8 @@
     // noms acceptés en plus des identifiants : open undercore, open taleunder…
     const ALIAS = { readme: 'lisezmoi', 'readme.md': 'lisezmoi', undercore: 'unity', taleunder: 'pygame', stage: 'ihm', api: 'devis', radio: 'rsmp', portfolio: 'folio', benevolat: 'arcadia', minecraft: 'arcadia' };
     const PROJECTS = [
-      ['dap', 'plugins PyMoDAQ pour cartes low-cost (projet de fin de BTS)'],
-      ['ihm', 'stage au CETHIL : acquisition d\'un banc thermique'],
+      ['dap', 'plugins Raspberry Pi pour PyMoDAQ (projet de fin de BTS)'],
+      ['ihm', 'stage au CETHIL : application de pilotage d\'un banc d\'essai'],
       ['devis', 'API REST en TypeScript, Express et PostgreSQL'],
       ['tva', 'extension Firefox publiée chez Mozilla'],
       ['rsmp', 'radio réseau en Lua pour Minecraft'],
